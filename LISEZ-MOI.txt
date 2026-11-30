@@ -1,0 +1,88 @@
+CAP TERMINALE — VERSION AUTONOME (hors Claude)
+==============================================
+
+Ce dossier contient l'application complète. Elle fonctionne sans compte Claude.
+Elle contient : cours, flashcards, QCM notés, sujets type bac, Pomodoro, contrôles,
+notes du lycée (saisie à la main).
+Ne fonctionnent PAS ici : le Prof IA, la correction par photo, l'import des notes
+par photo et l'analyse IA. Pour elles, utilise la version Claude :
+https://claude.ai/artifact/U4Z5qoimbezMY9zrtqKCvZ
+
+Ne supprime aucun fichier du dossier : ils vont ensemble.
+
+
+1. SUR PC (Windows) — le plus simple
+------------------------------------
+1. Ouvre ce dossier « version-autonome ».
+2. Double-clique sur « index.html ». L'application s'ouvre dans ton navigateur
+   (Chrome, Edge ou Firefox). Pas besoin d'internet.
+3. Pour la retrouver facilement : ajoute-la en favori (Ctrl + D), ou fais un clic
+   droit sur index.html > Envoyer vers > Bureau (créer un raccourci).
+
+Ta progression est enregistrée dans ce navigateur, sur ce PC.
+Si tu ouvres le fichier avec un autre navigateur, il repart de zéro
+(utilise alors « Exporter / importer ma progression », voir partie 3).
+
+
+2. SUR ANDROID — installer l'application avec une icône
+--------------------------------------------------------
+Un téléphone Android ne sait pas bien ouvrir un fichier HTML enregistré dans
+le téléphone. La solution fiable : mettre le dossier en ligne gratuitement,
+puis installer l'appli depuis Chrome. À faire une seule fois (10 minutes).
+
+A. Mettre l'appli en ligne avec GitHub Pages (gratuit)
+   1. Sur ton PC, va sur https://github.com et crée un compte gratuit
+      (« Sign up »). Tu choisis toi-même ton pseudo et ton mot de passe.
+   2. Une fois connecté·e, clique sur « + » en haut à droite > « New repository ».
+   3. Nom du dépôt : cap-terminale. Coche « Public ». Clique « Create repository ».
+   4. Sur la page qui s'affiche, clique sur le lien « uploading an existing file ».
+   5. Fais glisser TOUS les fichiers de ce dossier « version-autonome »
+      (index.html, tex-svg-full.js, sw.js, manifest.webmanifest, icon-192.png,
+      icon-512.png) dans la zone de la page. Attends la fin de l'envoi.
+   6. En bas, clique sur « Commit changes ».
+   7. Va dans « Settings » (onglet du dépôt) > « Pages » (menu de gauche).
+   8. Dans « Branch », choisis « main », dossier « / (root) », puis « Save ».
+   9. Attends 1 à 2 minutes et recharge la page : l'adresse de ton appli
+      s'affiche, du type https://TON-PSEUDO.github.io/cap-terminale/
+
+   Remarque : le dépôt est public. Le site ne contient que les cours, aucune
+   donnée personnelle : tes notes et ta progression restent sur ton téléphone.
+
+B. Installer l'appli sur le téléphone
+   1. Sur ton téléphone, ouvre Chrome et tape l'adresse obtenue
+      (https://TON-PSEUDO.github.io/cap-terminale/).
+   2. Touche le menu ⋮ en haut à droite > « Installer l'application »
+      (ou « Ajouter à l'écran d'accueil »).
+   3. L'icône « Cap Terminale » apparaît sur ton écran d'accueil.
+   4. Ouvre-la une première fois avec internet : elle se met en mémoire.
+      Ensuite, elle marche aussi sans connexion.
+
+   Bonus : sur PC aussi, tu peux ouvrir cette adresse dans Chrome ou Edge et
+   cliquer sur l'icône « Installer » à droite de la barre d'adresse.
+
+
+3. PASSER SA PROGRESSION D'UN APPAREIL À L'AUTRE
+-------------------------------------------------
+Chaque appareil garde sa propre progression. Pour les réunir :
+1. Sur l'appareil de départ : menu « Notes & analyse » > « Exporter / importer
+   ma progression » > « Copier mon code de progression » (ou « Télécharger un
+   fichier de sauvegarde »).
+2. Envoie-toi ce code ou ce fichier (mail, message à toi-même, clé USB…).
+3. Sur l'autre appareil : même section > colle le code (ou choisis le fichier)
+   > « Importer et fusionner ».
+Les deux progressions sont fusionnées : rien n'est perdu. Ça marche aussi
+entre la version autonome et la version Claude.
+
+
+4. METTRE À JOUR L'APPLICATION
+------------------------------
+Quand Claude modifie l'application, il refabrique ce dossier.
+- PC : rien à faire, double-clique de nouveau sur index.html.
+- Android (GitHub Pages) : sur la page de ton dépôt, « Add file » > « Upload
+  files », renvoie les nouveaux fichiers (ils remplacent les anciens), puis
+  « Commit changes ». Le téléphone récupère la nouvelle version à la prochaine
+  ouverture avec internet.
+
+Pour refabriquer le dossier toi-même après une modification des cours :
+clic droit sur « fabriquer-version-autonome.ps1 » (dossier parent) >
+« Exécuter avec PowerShell ».
