@@ -613,9 +613,9 @@ Une fonction continue est-elle toujours dérivable ? :: Non : \(x\mapsto|x|\) es
 > C'est le corollaire du TVI : continuité + stricte monotonie + valeur cible encadrée.
 ? \(f\) est continue sur \([0;4]\), \(f(0)=-2\), \(f(4)=5\). Alors :
 * \(f(x)=0\) a au moins une solution dans \([0;4]\)
-- \(f(x)=0\) a exactement une solution
-- \(f\) est croissante
-- \(f(2)=1{,}5\)
+- \(f(x)=0\) a exactement une solution dans \([0;4]\)
+- \(f(x)=0\) n'a aucune solution dans \([0;4]\)
+- \(f(x)=0\) a exactement deux solutions dans \([0;4]\)
 > Le TVI donne l'existence ; sans monotonie on ne sait rien de l'unicité.
 ? Parmi ces fonctions, laquelle n'est pas continue sur \(\mathbb{R}\) ?
 - \(x\mapsto e^{-x^2}\)
@@ -1276,10 +1276,10 @@ Que dit la loi des grands nombres ? :: La moyenne d'un échantillon tend (en pro
 - 4
 > \(\frac{4}{4^2}=0{,}25\).
 ? La loi des grands nombres affirme que :
-- \(M_n=E(X)\) pour \(n\) grand
+- \(M_n\) est égal à \(E(X)\) dès que \(n\) est assez grand
 * la probabilité que \(M_n\) s'écarte de \(E(X)\) d'au moins \(\delta\) tend vers 0
-- la variance de \(M_n\) augmente avec \(n\)
-- \(S_n\) tend vers \(E(X)\)
+- la variance de \(M_n\) augmente quand \(n\) augmente
+- la somme \(S_n\) tend vers \(E(X)\) quand \(n\) augmente
 > C'est une convergence « en probabilité » de la moyenne, pas de la somme.
 @exo Taille d'un sondage
 On sonde \(n\) personnes ; \(X_i\) vaut 1 si la personne est favorable (proba \(p\) inconnue), 0 sinon. On sait que \(p(1-p)\leq0{,}25\).
@@ -1333,9 +1333,9 @@ Deux droites de l'espace non parallèles sont-elles sécantes ? :: Pas forcémen
 - égaux
 > \(\vec v=-2\vec u\).
 ? Deux droites non coplanaires :
-- sont parallèles
-- sont sécantes
-* n'ont aucun point commun et ne sont pas parallèles
+- sont parallèles et distinctes
+- sont sécantes en un point
+* ne sont ni parallèles ni sécantes
 - sont confondues
 > C'est une situation propre à l'espace.
 @exo Position relative de deux droites
@@ -1437,10 +1437,10 @@ Comment écrire \(x^3\) en Python ? :: <code>x**3</code>
 - 2
 > Le nombre d'éléments de la liste.
 ? Pour trouver le plus petit \(n\) tel que \(0{,}9^n\lt0{,}1\), on utilise :
-- une boucle <code>for</code> de 1 à 10
-* une boucle <code>while</code> qui s'arrête quand la condition est atteinte
-- une liste par compréhension
-- la fonction <code>random</code>
+- une boucle for de 1 à 10, fixée à l'avance
+* une boucle while qui tourne tant que la condition n'est pas atteinte
+- une liste par compréhension de 10 éléments
+- un tirage aléatoire avec la fonction random
 > Le nombre de tours est inconnu à l'avance : boucle while.
 ? Après <code>L=[]</code> puis <code>for k in range(3): L.append(2*k)</code>, L vaut :
 - [2, 4, 6]
@@ -1841,10 +1841,10 @@ Comment prouver \((AB)\perp(AC)\) ? :: Montrer que \(\frac{z_C-z_A}{z_B-z_A}\) e
 - \(\sqrt7\)
 > \(|3+4i|=5\).
 ? L'ensemble des points \(M\) d'affixe \(z\) tels que \(|z-1|=|z+i|\) est :
-- un cercle
+- le cercle de centre \(1\) passant par le point d'affixe \(-i\)
 * la médiatrice du segment d'extrémités \(1\) et \(-i\)
-- une droite passant par l'origine et 1
-- un point
+- la droite passant par l'origine et le point d'affixe 1
+- le milieu du segment d'extrémités \(1\) et \(-i\)
 > \(|z-1|=|z-(-i)|\) : \(M\) est équidistant des points d'affixes \(1\) et \(-i\).
 ? Si \(\dfrac{z_C-z_A}{z_B-z_A}=i\), le triangle \(ABC\) est :
 - équilatéral
@@ -2023,10 +2023,10 @@ Petit théorème de Fermat ? :: \(p\) premier, \(p\nmid a\) : \(a^{p-1}\equiv1\ 
 - 87
 > 91=7×13, 51=3×17, 87=3×29. 97 n'est divisible ni par 2, 3, 5, 7.
 ? Pour tester si 221 est premier, il suffit de tester les diviseurs premiers jusqu'à :
-* 13 (car \(14^2\gt221\))
-- 221
-- 110
-- 7
+* 13, car \(14^2\gt221\)
+- 221, car on teste tous les nombres
+- 110, car c'est la moitié de 221
+- 7, car c'est le plus grand premier à un chiffre
 > \(\sqrt{221}\approx14{,}9\). Et justement \(221=13\times17\).
 ? D'après Fermat, \(3^{12}\) modulo 13 vaut :
 * 1
@@ -2087,10 +2087,10 @@ Résoudre \(AX=B\) ? :: \(X=A^{-1}B\) (si \(A\) inversible).
 - \(\begin{pmatrix}11\\3\end{pmatrix}\)
 > \(1\times3+2\times4=11\) et \(0\times3+1\times4=4\).
 ? La matrice \(\begin{pmatrix}2&4\\1&2\end{pmatrix}\) est-elle inversible ?
-- Oui
+- Oui, car ses coefficients sont tous non nuls
 * Non, car \(ad-bc=0\)
-- Oui, d'inverse \(\begin{pmatrix}2&-4\\-1&2\end{pmatrix}\)
-- On ne peut pas savoir
+- Oui, car \(ad-bc=8\)
+- Non, car elle n'est pas diagonale
 > \(2\times2-4\times1=0\).
 ? L'inverse de \(\begin{pmatrix}2&1\\1&1\end{pmatrix}\) est :
 * \(\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\)
@@ -2426,10 +2426,10 @@ Comment choisir un indicateur coloré ? :: Sa zone de virage doit contenir le pH
 - égal au pKa
 > À l'équivalence, il reste la base conjuguée (faible) : solution basique.
 ? Pour repérer l'équivalence sur une courbe pH-métrique, on peut utiliser :
-- le pH initial
+- le pH initial de la solution titrée
 * le maximum de la dérivée \(d\text{pH}/dV\)
-- le volume où pH = 0
-- la demi-équivalence
+- le volume pour lequel le pH vaut 7
+- le point de demi-équivalence
 > Le saut de pH correspond au maximum de la dérivée.
 ? Pour la réaction \(2\text{A}+\text{B}\to\dots\), à l'équivalence :
 - \(n_A=n_B\)
@@ -2628,10 +2628,10 @@ Valeur de la constante de Faraday ? :: \(96\,500\ \text{C/mol}\)
 - 3600 C
 > \(Q=I\Delta t=0{,}20\times7200=1440\) C.
 ? Dans l'expression de \(Q_r\), on ne fait pas figurer :
-- les ions
+- les ions en solution
 * les solides et le solvant (eau)
-- les produits
-- les réactifs
+- les produits de la réaction
+- les réactifs de la réaction
 > Leur « activité » vaut 1.
 ? La constante d'équilibre dépend :
 - des concentrations initiales
@@ -2814,10 +2814,10 @@ Rendement typique d'une estérification (stœchiométrique) ? :: Environ 67 %.
 - d'obtenir de l'acide
 > \(Q_r\) diminue, le système évolue dans le sens direct.
 ? Pour vérifier la pureté d'un solide synthétisé, on peut :
-- le peser
-* mesurer sa température de fusion et la comparer à la valeur tabulée
-- le chauffer à reflux
-- calculer son rendement
+- le peser avec une balance de précision
+* mesurer sa température de fusion et la comparer aux tables
+- le chauffer à reflux une seconde fois
+- calculer le rendement de la synthèse
 > Un produit pur fond à une température précise.
 @exo Rendement d'une synthèse
 On fait réagir 0,10 mol d'acide éthanoïque avec 0,15 mol d'éthanol. On obtient 6,6 g d'éthanoate d'éthyle (M = 88 g/mol).
@@ -2927,10 +2927,10 @@ Théorème de l'énergie cinétique ? :: \(\Delta E_c=\sum W(\vec F)\)
 - qui augmente avec le temps
 > Seul le poids agit : \(m\vec a=m\vec g\).
 ? Au sommet de la trajectoire d'un tir oblique, la vitesse est :
-- nulle
+- nulle, car le projectile s'arrête
 * horizontale, égale à \(v_0\cos\alpha\)
-- verticale
-- égale à \(v_0\)
+- verticale, égale à \(v_0\sin\alpha\)
+- égale à \(v_0\), comme au départ
 > \(v_y=0\) mais \(v_x=v_0\cos\alpha\) reste constante.
 ? Un électron (\(q=-e\)) entre dans un champ \(\vec E\) vertical vers le haut. Il est dévié :
 - vers le haut
@@ -3003,22 +3003,22 @@ Altitude d'un satellite géostationnaire ? :: Environ 36 000 km.
 - ralenti
 > La force est centripète : \(\frac{dv}{dt}=0\).
 ? Plus un satellite est éloigné de la Terre :
-- plus il va vite
+- plus il va vite et plus sa période est courte
 * plus il va lentement et plus sa période est grande
-- plus sa période est courte
-- sa vitesse ne change pas
+- plus il va lentement et plus sa période est courte
+- sa vitesse et sa période ne changent pas
 > \(v=\sqrt{GM/r}\) diminue et \(T\) augmente avec \(r\).
 ? D'après la 2e loi de Kepler, une planète va le plus vite :
-* au périhélie (le plus près du Soleil)
-- à l'aphélie
-- toujours à la même vitesse
-- quand elle est alignée avec la Terre
+* au périhélie (point le plus proche du Soleil)
+- à l'aphélie (point le plus éloigné du Soleil)
+- à vitesse constante sur toute l'orbite
+- quand elle est alignée avec la Terre et le Soleil
 > Aires égales en temps égaux.
 ? La période d'un satellite géostationnaire vaut :
-- 12 h
+- 12 h (une demi-journée)
 * environ 24 h (23 h 56 min)
-- 90 min
-- 365 jours
+- 90 min (comme l'ISS)
+- 365 jours (comme la Terre autour du Soleil)
 > Il tourne en même temps que la Terre.
 @exo Station spatiale internationale
 L'ISS orbite à \(h=400\) km. \(R_T=6370\) km, \(M_T=5{,}97\times10^{24}\) kg.
@@ -3144,10 +3144,10 @@ Capacité thermique massique de l'eau ? :: \(\approx4180\ \text{J·kg}^{-1}\text
 - 50 J
 > \(\Delta U=200+(-50)\).
 ? D'après la loi de Newton, un café refroidit :
-- linéairement
+- linéairement jusqu'à la température ambiante
 * exponentiellement vers la température ambiante
-- jusqu'à 0 °C
-- de plus en plus vite
+- linéairement jusqu'à 0 °C
+- de plus en plus vite au cours du temps
 > \(T(t)=T_{ext}+(T_0-T_{ext})e^{-t/\tau}\).
 @exo Isolation d'une fenêtre
 Une vitre de surface 2,0 m², d'épaisseur 4,0 mm, \(\lambda=1{,}0\) W·m⁻¹·K⁻¹ sépare 20 °C (intérieur) de 5 °C (extérieur).
@@ -3328,10 +3328,10 @@ Bilan énergétique de l'effet photoélectrique ? :: \(h\nu=W_0+E_{c,\max}\)
 - \(1{,}0\times10^{-15}\) J
 > \(\frac{6{,}63\times10^{-34}\times3{,}0\times10^8}{500\times10^{-9}}\approx4{,}0\times10^{-19}\) J (≈ 2,5 eV).
 ? Si on augmente l'intensité d'une lumière dont la fréquence est inférieure au seuil :
-- l'effet photoélectrique apparaît
+- l'effet photoélectrique finit par apparaître
 * il n'y a toujours pas d'effet photoélectrique
-- les électrons sont plus rapides
-- le métal fond
+- les électrons émis sont plus rapides
+- les électrons émis sont plus nombreux
 > Seule la fréquence (énergie par photon) compte, pas le nombre de photons.
 ? L'effet photoélectrique met en évidence :
 - l'aspect ondulatoire de la lumière
@@ -3600,10 +3600,10 @@ Que doit contenir une introduction ? :: Accroche, définitions, problème, enjeu
 Que dégage-t-on en premier dans une explication de texte ? :: La thèse et le problème du texte.
 @qcm
 ? Une problématique doit :
-- reformuler le sujet à l'identique
+- reformuler le sujet sans le modifier
 * faire apparaître une tension entre deux réponses possibles
 - donner la réponse dès l'introduction
-- citer un auteur
+- annoncer les auteurs qui seront cités
 > Sans tension, il n'y a pas de problème à résoudre.
 ? Dans une explication de texte, il faut avant tout :
 * expliquer le raisonnement de l'auteur
@@ -3615,6 +3615,80 @@ Que dégage-t-on en premier dans une explication de texte ? :: La thèse et le p
 - Passe au moins 1 heure au brouillon : analyse, problème, plan détaillé. Rédige ensuite introduction et conclusion en premier.
 - Garde 2 ou 3 références solides par notion plutôt qu'une liste de noms.
 - Relis la copie : la clarté de l'expression compte beaucoup en philosophie.
+
+@qcm
+? Combien de temps dure l'épreuve de philosophie du bac ?
+- 2 heures
+- 3 heures
+* 4 heures
+- 5 heures
+> Quatre heures, coefficient 8.
+? Entre quoi le candidat choisit-il le jour du bac ?
+* deux sujets de dissertation et une explication de texte
+- trois dissertations
+- un QCM et une dissertation
+- un commentaire et une composition
+> Il traite un seul des trois sujets.
+? Analyser un sujet de dissertation, c'est d'abord :
+* définir les termes et repérer les présupposés
+- donner tout de suite sa réponse personnelle
+- chercher des citations d'auteurs célèbres
+- rédiger directement le plan en trois parties
+> L'analyse fait apparaître le problème.
+? Une dissertation sans problématique :
+* récite un cours sans traiter de vrai problème
+- est meilleure car plus claire
+- est la norme attendue
+- correspond au plan dialectique
+> Le correcteur attend une réflexion sur une tension.
+? Dans un sujet « Peut-on… ? », il faut distinguer :
+* la possibilité (pouvoir de fait) et la légitimité (droit)
+- le passé (avoir pu) et le futur (pouvoir)
+- le sujet individuel et le sujet collectif
+- la forme de la question et son fond
+> Repère fait / droit.
+? La troisième partie (dépassement) consiste à :
+* redéfinir les termes pour proposer une réponse plus juste
+- répéter la thèse de la première partie
+- donner son opinion personnelle sans argument
+- résumer les deux premières parties
+> Elle dépasse l'opposition entre thèse et antithèse.
+? Une référence philosophique doit être :
+* expliquée et mise au service d'un argument
+- simplement citée
+- toujours en latin
+- la plus longue possible
+> Une citation non expliquée ne rapporte rien.
+? Dans une explication de texte, la thèse est :
+* l'idée principale que défend l'auteur
+- le titre de l'œuvre
+- l'objection de l'élève
+- la première phrase du texte
+> On la reformule avec ses propres mots dès l'introduction.
+? Expliquer un texte « ligne à ligne », c'est :
+* suivre l'argumentation en expliquant mots, arguments et exemples
+- reformuler chaque phrase avec d'autres mots
+- résumer le texte en quelques lignes
+- commenter uniquement la conclusion du texte
+> L'explication suit les mouvements du texte.
+? L'accroche d'une introduction peut être :
+* un exemple, un paradoxe ou une situation concrète
+- une formule générale comme « Depuis toujours… »
+- la réponse finale à la question posée
+- la liste des auteurs étudiés en cours
+> Elle amène le problème de façon précise.
+? Une conclusion de dissertation doit :
+* répondre clairement à la question posée
+- poser une nouvelle question sans répondre
+- recopier l'introduction
+- citer cinq auteurs
+> Le correcteur doit savoir ce que l'élève pense au terme de la réflexion.
+? Combien de temps est-il conseillé de consacrer au brouillon ?
+* environ 1 heure à 1 h 30
+- 5 minutes
+- 3 heures
+- aucun
+> Analyse, problème et plan détaillé avant de rédiger.
 
 @theme Le sujet
 @chapitre conscience | La conscience
@@ -3693,10 +3767,10 @@ Objection de Sartre à l'inconscient ? :: C'est de la mauvaise foi : la conscien
 - la conscience morale
 > Le rêve exprime de façon déguisée des désirs refoulés.
 ? Le surmoi désigne :
-- les pulsions
+- les pulsions inconscientes
 * les interdits moraux intériorisés
-- la conscience claire
-- la raison
+- la conscience claire de soi
+- la raison qui arbitre les désirs
 > Il se forme par intériorisation des règles parentales et sociales.
 ? Leibniz parle de « petites perceptions » pour montrer que :
 * nous percevons des choses sans en avoir conscience
@@ -3741,15 +3815,15 @@ Qu'est-ce que le divertissement chez Pascal ? :: Ce qui nous détourne de penser
 @qcm
 ? Pour Bergson, le temps des horloges :
 * est spatialisé et ne rend pas compte de la durée vécue
-- est le seul temps réel
-- est une illusion totale
-- est éternel
+- est le seul temps réel, la durée vécue étant une illusion
+- est une pure illusion de l'esprit humain
+- coïncide exactement avec la durée vécue
 > Il s'oppose à la durée de la conscience.
 ? Selon Pascal, l'homme se divertit pour :
-- se reposer
+- se reposer de son travail
 * éviter de penser à sa condition mortelle
-- travailler mieux
-- connaître le monde
+- mieux travailler ensuite
+- mieux connaître le monde
 > Le divertissement fuit l'angoisse.
 @exo Sujet : Faut-il vivre au présent ?
 Proposer un plan.
@@ -3788,10 +3862,10 @@ Qu'est-ce que la catharsis ? :: La purgation des passions par la tragédie (Aris
 Critique platonicienne de l'art ? :: Il imite des apparences et éloigne de la vérité.
 @qcm
 ? Pour Kant, le jugement de goût est :
-- intéressé
+- intéressé et lié à l'utilité de l'objet
 * désintéressé et prétend à l'universalité
-- purement personnel et relatif
-- démontrable
+- purement personnel et relatif à chacun
+- démontrable par des arguments rationnels
 > Il plaît sans concept mais vise l'universel.
 ? Selon Platon, l'artiste :
 * imite des apparences, éloignées de la vérité
@@ -3841,9 +3915,9 @@ Signe linguistique selon Saussure ? :: Union arbitraire d'un signifiant et d'un 
 > Dire « je promets », c'est promettre.
 ? Pour Bergson, les mots :
 * ne rendent pas la singularité de nos états intérieurs
-- expriment parfaitement la pensée
-- sont des signes naturels
-- sont inutiles
+- expriment parfaitement toutes nos pensées
+- sont des signes naturels liés aux choses
+- sont l'origine même de nos émotions
 > Ce sont des étiquettes générales et utilitaires.
 @exo Sujet : Les mots trahissent-ils la pensée ?
 Proposer un plan.
@@ -3882,10 +3956,10 @@ Argument du pari de Pascal ? :: Parier sur Dieu : tout à gagner, rien à perdre
 Définition durkheimienne de la religion ? :: Un système de croyances et de pratiques relatives au sacré, qui unit une communauté.
 @qcm
 ? Pour Freud, la religion est :
-- une vérité démontrée
+- une vérité démontrée par la raison
 * une illusion née d'un désir de protection
-- une science
-- une institution politique
+- une science des origines du monde
+- une institution politique au service de l'État
 > Désir infantile d'un père tout-puissant.
 ? La loi de séparation des Églises et de l'État date de :
 - 1789
@@ -3972,9 +4046,9 @@ Les trois activités selon Arendt ? :: Travail, œuvre, action.
 @qcm
 ? Pour Marx, ce qui distingue l'architecte de l'abeille est :
 * qu'il se représente l'œuvre avant de la réaliser
-- qu'il travaille plus vite
-- qu'il travaille seul
-- qu'il est payé
+- qu'il travaille plus vite et plus efficacement
+- qu'il travaille seul, sans collectivité
+- qu'il reçoit un salaire pour son travail
 > Le travail humain est conscient et finalisé.
 ? La dialectique du maître et de l'esclave est chez :
 - Marx
@@ -4120,10 +4194,10 @@ Position de Kant sur le mensonge ? :: Mentir est toujours immoral, même par hum
 - L'Éthique de Spinoza
 > Livre VII.
 ? Le relativisme affirme que :
-- la vérité est unique
+- la vérité est unique et universelle
 * la vérité dépend des individus ou des cultures
-- rien n'existe
-- seule la science dit vrai
+- rien n'existe en dehors de l'esprit
+- seule la science peut dire le vrai
 > Protagoras en est la figure classique.
 @exo Sujet : Peut-on renoncer à la vérité ?
 Proposer un plan.
@@ -4168,10 +4242,10 @@ Qu'est-ce que la volonté générale ? :: La volonté du peuple orientée vers l
 Principe de Montesquieu ? :: La séparation des pouvoirs : le pouvoir arrête le pouvoir.
 @qcm
 ? Pour Hobbes, les hommes fondent l'État pour :
-* sortir de la guerre de tous contre tous et assurer leur sécurité
-- devenir vertueux
-- protéger la propriété uniquement
-- obéir à Dieu
+* sortir de la guerre de tous contre tous et être en sécurité
+- devenir vertueux et accomplir leur nature politique
+- protéger uniquement leur droit de propriété
+- obéir à une loi voulue par Dieu
 > La peur de la mort violente pousse au contrat.
 ? « L'homme est par nature un animal politique » :
 - Hobbes
@@ -4225,10 +4299,10 @@ Que montre l'anneau de Gygès ? :: La question : sommes-nous justes seulement pa
 - s'oppose à la justice
 > L'équitable est meilleur que le juste légal dans certains cas.
 ? Antigone illustre le conflit entre :
-* loi écrite de la cité et lois non écrites (morales, divines)
-- force et faiblesse
-- science et religion
-- travail et loisir
+* la loi écrite de la cité et les lois non écrites
+- la force du tyran et la faiblesse du peuple
+- la science et la religion
+- le travail et le loisir
 > Elle enterre son frère malgré l'interdiction de Créon.
 @exo Sujet : Est-il juste de désobéir aux lois ?
 Proposer un plan.
@@ -4526,10 +4600,10 @@ Quel économiste inspire le New Deal ? :: John Maynard Keynes (intervention de l
 - Paul Reynaud
 > Léon Blum (SFIO), premier socialiste président du Conseil.
 ? La crise se diffuse en Europe surtout par :
-- la guerre
+- l'entrée en guerre des pays européens
 * le rapatriement des capitaux américains
-- la hausse des prix agricoles
-- la colonisation
+- la hausse brutale des prix agricoles
+- la fin des empires coloniaux
 > L'Allemagne et l'Autriche, très dépendantes des prêts américains, sont touchées les premières.
 @exo Sujet de composition : La crise de 1929, une crise mondiale aux conséquences multiples
 Construire un plan détaillé.
@@ -4650,9 +4724,9 @@ Combien de Juifs assassinés pendant la Shoah ? :: Environ 6 millions.
 > Le 18 juin est l'appel de De Gaulle, le 10 juillet les pleins pouvoirs à Pétain.
 ? La rafle du Vél d'Hiv est menée par :
 * la police française, à la demande des nazis
-- l'armée allemande seule
-- la Gestapo uniquement
-- les Alliés
+- l'armée allemande, sans aide française
+- la Gestapo, seule
+- la Milice, sans la police
 > 13 000 Juifs arrêtés par la police française en juillet 1942 ; Jacques Chirac reconnaît la responsabilité de l'État français en 1995.
 ? L'entrée en guerre des États-Unis fait suite à :
 - l'invasion de la Pologne
@@ -4940,10 +5014,10 @@ Qu'est-ce que la première cohabitation ? :: Mitterrand président avec Chirac P
 - 1958
 > Sous Valéry Giscard d'Estaing.
 ? En 1981, l'élection de Mitterrand est :
-- la première élection présidentielle
+- la première élection présidentielle au suffrage direct
 * la première alternance de la Ve République
-- une cohabitation
-- un référendum
+- le début de la première cohabitation
+- la conséquence d'un référendum
 > La gauche arrive au pouvoir pour la première fois sous la Ve République.
 ? Les lois de décentralisation de 1982 portent le nom de :
 - Simone Veil
@@ -5000,10 +5074,10 @@ Quel accord sur le climat est signé en 2015 ? :: L'accord de Paris (COP21).
 - 1991
 > Puis invasion à grande échelle de l'Ukraine en 2022.
 ? La Cour pénale internationale juge :
-- les conflits entre États
-* les individus accusés de génocide, crimes contre l'humanité et crimes de guerre
-- les entreprises
-- les litiges commerciaux
+- les conflits territoriaux entre États
+* les individus accusés de génocide ou de crimes contre l'humanité
+- les entreprises accusées de pollution
+- les litiges commerciaux internationaux
 > Elle siège à La Haye.
 @conseils
 - Mobilise les notions de hard power et soft power pour analyser la puissance (États-Unis, Chine).
@@ -5049,9 +5123,9 @@ Quand l'euro est-il mis en circulation ? :: Le 1er janvier 2002.
 > Il crée l'Union européenne.
 ? En 2005, les Français :
 * rejettent par référendum le traité constitutionnel européen
-- adoptent l'euro
-- entrent dans Schengen
-- quittent l'UE
+- adoptent l'euro comme monnaie unique
+- entrent dans l'espace Schengen
+- approuvent le traité de Maastricht par référendum
 > 55 % de « non ».
 ? Combien d'États membres compte l'UE après le Brexit ?
 - 25
@@ -5098,10 +5172,10 @@ Quand le mariage pour tous est-il adopté ? :: En 2013.
 - 2008
 > Il s'applique dès l'élection de 2002.
 ? La QPC permet :
-- de dissoudre l'Assemblée
+- au président de dissoudre l'Assemblée nationale
 * à un justiciable de contester la constitutionnalité d'une loi
-- d'organiser un référendum
-- d'élire le président
+- aux citoyens d'organiser un référendum
+- au Parlement de renverser le gouvernement
 > Créée par la révision de 2008.
 @conseils
 - Ce chapitre mobilise aussi l'EMC : laïcité, droits, engagement.
@@ -5232,9 +5306,9 @@ Pourquoi l'Arctique est-il convoité ? :: La fonte des glaces ouvre des routes m
 > La navigation y reste libre.
 ? La mer de Chine méridionale est un espace de tensions car :
 * plusieurs États revendiquent des îles et leurs ressources
-- elle est gelée
-- elle n'a aucune ressource
-- elle est entièrement chinoise selon l'ONU
+- elle est fermée à la navigation internationale
+- ses ressources sont épuisées depuis longtemps
+- l'ONU l'a attribuée entièrement à la Chine
 > La Chine poldérise des récifs pour étendre ses revendications.
 @conseils
 - Fais un schéma des espaces maritimes (côte → 12 → 24 → 200 milles → haute mer).
@@ -5272,6 +5346,50 @@ Quel grand armateur français ? :: CMA CGM, basé à Marseille.
 @conseils
 - Montre l'opposition entre « immense domaine maritime » et « ports modestes ».
 - Cite un territoire ultramarin précis (Polynésie, Nouvelle-Calédonie).
+
+@qcm
+? Grâce à quels territoires la France possède-t-elle la 2e ZEE du monde ?
+* ses territoires ultramarins
+- la Corse
+- la Bretagne
+- ses ports métropolitains
+> 97 % de la ZEE française se trouve autour des outre-mer.
+? Le regroupement portuaire HAROPA réunit les ports :
+* du Havre, de Rouen et de Paris
+- de Marseille et de Toulon
+- de Brest et de Lorient
+- de Nantes et de Saint-Nazaire
+> Il vise à concurrencer les grands ports d'Europe du Nord.
+? Quelle est la principale faiblesse de la puissance maritime française ?
+* des ports modestes face à Rotterdam et Anvers
+- l'absence de littoral
+- l'absence de marine militaire
+- l'absence de ZEE
+> Le Havre et Marseille-Fos restent loin derrière les ports de la Northern Range.
+? CMA CGM est :
+* un armateur français de transport de conteneurs
+- un port de commerce
+- une base navale
+- une ONG de protection des océans
+> Siège à Marseille, parmi les premiers armateurs mondiaux.
+? Quel est le port d'attache du porte-avions Charles-de-Gaulle ?
+* Toulon
+- Brest
+- Le Havre
+- Calais
+> Toulon est la principale base navale de Méditerranée.
+? Dans quel océan se trouve la Polynésie française ?
+* l'océan Pacifique
+- l'océan Indien
+- l'océan Atlantique
+- l'océan Arctique
+> Elle fournit à elle seule près de la moitié de la ZEE française.
+? Saint-Nazaire est connu pour :
+* sa construction navale et le premier parc éolien en mer français
+- son port de pêche arctique
+- sa base de sous-marins nucléaires
+- son canal vers la Méditerranée
+> Chantiers de l'Atlantique (paquebots) et parc éolien en mer mis en service en 2022.
 
 @theme Thème 2 · Dynamiques territoriales, coopérations et tensions dans la mondialisation
 @chapitre territoires-inegalement | Des territoires inégalement intégrés à la mondialisation
@@ -5354,6 +5472,32 @@ Exemple de tension pour l'eau ? :: Le barrage de la Renaissance sur le Nil (Éth
 - Pour chaque échelle (mondiale, régionale, locale), prépare un exemple de coopération ET de tension.
 - Le mot « régulation » est central : qui fixe les règles de la mondialisation ?
 
+@qcm
+? L'ACEUM (2020) a remplacé :
+* l'ALENA
+- le Mercosur
+- l'ASEAN
+- l'OMC
+> Accord entre les États-Unis, le Canada et le Mexique.
+? L'ASEAN regroupe des pays :
+* d'Asie du Sud-Est
+- d'Amérique du Sud
+- d'Afrique de l'Ouest
+- d'Europe du Nord
+> Indonésie, Vietnam, Thaïlande, Singapour…
+? Le barrage de la Renaissance, source de tensions régionales, est construit sur :
+* le Nil
+- le Mékong
+- le Danube
+- l'Amazone
+> En Éthiopie ; l'Égypte et le Soudan craignent pour leur accès à l'eau.
+? Le G20 rassemble :
+* les principales économies du monde
+- vingt pays africains
+- les vingt premiers ports
+- les membres de l'OTAN
+> Lieu de coordination de la gouvernance économique mondiale.
+
 @chapitre france-mondialisation | La France : un rayonnement international différencié et une inégale attractivité
 @resume La France est une puissance moyenne mondiale par son économie, sa culture et sa diplomatie, mais son territoire est inégalement attractif.
 @cours
@@ -5388,6 +5532,32 @@ Qu'est-ce que la diagonale du vide ? :: Une bande de faibles densités des Arden
 - Distingue rayonnement (influence dans le monde) et attractivité (capacité à attirer).
 - Exemple récent : les Jeux olympiques de Paris 2024.
 
+@qcm
+? Combien de touristes internationaux la France accueille-t-elle environ chaque année ?
+* environ 100 millions
+- environ 10 millions
+- environ 1 milliard
+- environ 500 000
+> Première destination touristique mondiale.
+? Combien la francophonie compte-t-elle environ de locuteurs ?
+* plus de 300 millions
+- environ 30 millions
+- environ 3 milliards
+- environ 1 million
+> Un atout majeur du soft power français.
+? Quel événement récent illustre le soft power français ?
+* les Jeux olympiques de Paris 2024
+- l'Exposition universelle de Shanghai 2010
+- la Coupe du monde de football 2022 au Qatar
+- les Jeux olympiques de Londres 2012
+> Grand événement sportif et culturel suivi dans le monde entier.
+? Que désigne la « diagonale du vide » ?
+* une bande de faibles densités de population, des Ardennes aux Landes
+- la frontière franco-belge
+- le littoral méditerranéen
+- les banlieues parisiennes
+> Espaces ruraux peu peuplés et peu attractifs.
+
 @theme Thème 3 · L'Union européenne dans la mondialisation
 @chapitre ue-mondialisation | L'Union européenne : un espace plus ou moins ouvert sur le monde
 @resume L'UE est un acteur majeur de la mondialisation (1er ensemble commercial) avec des frontières externes plus ou moins ouvertes, mais elle reste hétérogène.
@@ -5414,14 +5584,40 @@ Exemple de puissance normative européenne ? :: Le RGPD sur les données personn
 - Madrid à Athènes
 > Elle traverse le Benelux, la vallée du Rhin et la Suisse.
 ? La politique de cohésion vise à :
-- fermer les frontières
+- fermer les frontières extérieures de l'UE
 * réduire les inégalités entre régions européennes
-- créer une armée européenne
-- imposer l'euro
+- créer une armée européenne commune
+- imposer l'euro à tous les États membres
 > Financée par les fonds structurels (FEDER, FSE).
 @conseils
 - Sache dessiner la dorsale européenne sur un schéma de l'Europe.
 - Cite un accord commercial récent (CETA) et une crise aux frontières (Méditerranée).
+
+@qcm
+? Quel est le rôle de Frontex ?
+* surveiller les frontières extérieures de l'UE
+- gérer l'euro
+- financer l'agriculture
+- organiser les élections européennes
+> Agence européenne de garde-frontières et de garde-côtes.
+? Le CETA est un accord commercial entre l'UE et :
+* le Canada
+- le Japon
+- la Chine
+- le Brésil
+> Accord de libre-échange appliqué depuis 2017.
+? Que protège le RGPD ?
+* les données personnelles
+- les frontières extérieures
+- les agriculteurs européens
+- les ports européens
+> Règlement européen de 2018, devenu une référence mondiale.
+? Combien d'habitants compte environ l'Union européenne ?
+* environ 450 millions
+- environ 45 millions
+- environ 1 milliard
+- environ 150 millions
+> Un des plus grands marchés du monde.
 
 @chapitre france-regions-ue | La France et ses régions dans l'Union européenne et dans la mondialisation
 @resume Les régions françaises sont inégalement intégrées : l'UE finance des projets et favorise les coopérations transfrontalières.
@@ -5447,14 +5643,58 @@ Quels fonds européens aident les régions ? :: FEDER, FSE, PAC.
 - une eurorégion
 > Elle fait partie intégrante de l'UE.
 ? Un travailleur frontalier :
-- travaille dans son pays de résidence
+- travaille dans son pays de résidence, près d'une frontière
 * travaille dans un pays voisin de celui où il habite
-- est un douanier
-- est un migrant illégal
+- contrôle les passages à la frontière
+- vit dans un pays sans y avoir de titre de séjour
 > Ex. : les Lorrains qui travaillent au Luxembourg.
 @conseils
 - Prends l'exemple de ta propre région : comment est-elle intégrée à l'UE et au monde ?
 - Pour la composition, un schéma de la France dans l'UE est souvent valorisé.
+
+@qcm
+? Quelle région française est la plus intégrée à la mondialisation ?
+* l'Île-de-France
+- la Creuse
+- la Corse
+- la Lozère
+> Région mondiale : sièges sociaux, aéroports, investissements étrangers.
+? Où travaillent souvent les travailleurs frontaliers lorrains ?
+* au Luxembourg
+- en Espagne
+- en Italie
+- au Portugal
+> Plus de 100 000 frontaliers français travaillent au Luxembourg.
+? À quoi sert le FEDER ?
+* financer des projets de développement régional
+- payer les retraites
+- surveiller les frontières
+- financer l'armée
+> Fonds européen de développement régional.
+? Que désigne une eurométropole ?
+* une agglomération transfrontalière dont les villes coopèrent
+- une capitale européenne
+- une ville de plus de 10 millions d'habitants
+- un quartier d'affaires
+> Exemple : Lille-Kortrijk-Tournai.
+? Toulouse est spécialisée notamment dans :
+* l'aéronautique et le spatial
+- l'automobile
+- la pêche
+- le textile
+> Siège d'Airbus.
+? Pour l'UE, Mayotte est :
+* une région ultrapériphérique
+- un pays tiers
+- un territoire hors UE
+- une eurorégion
+> Comme la Guadeloupe, la Martinique, la Guyane et La Réunion.
+? Que signifie le sigle PAC ?
+* politique agricole commune
+- pacte d'aide aux communes
+- plan d'action climatique
+- port d'accès continental
+> Principale politique européenne par son budget.
 
 @sujet ds1 | Évaluation type bac : composition et croquis | 2 h | Géographie · 2 exercices sur 20 points
 @enonce
@@ -5636,9 +5876,9 @@ Qu'est-ce que la neutralité carbone ? :: Émissions égales aux absorptions de 
 > On s'adapte aux conséquences.
 ? Les modèles climatiques sont validés notamment :
 * en vérifiant qu'ils reproduisent les climats passés
-- par des sondages
-- par des votes du GIEC
-- ils ne sont jamais validés
+- par des sondages auprès des scientifiques
+- par un vote des experts du GIEC
+- par comparaison avec la météo du lendemain
 > Ils sont testés sur les observations historiques.
 @conseils
 - Retiens le vocabulaire atténuation / adaptation : il structure beaucoup de questions.
@@ -5817,9 +6057,9 @@ Inconvénient principal de l'éolien et du solaire ? :: L'intermittence.
 @qcm
 ? Une énergie pilotable est une énergie :
 * dont on peut ajuster la production à la demande
-- qui ne produit pas de CO₂
-- produite uniquement la nuit
-- importée
+- dont la production dépend du vent ou du soleil
+- qui ne produit aucune émission de CO₂
+- qui est importée depuis un pays voisin
 > Ex. : hydraulique de barrage, nucléaire, gaz.
 ? L'accident de Fukushima a eu lieu en :
 - 1986
@@ -5919,6 +6159,38 @@ Exemple de structure anatomique « imparfaite » ? :: Le croisement des voies re
 - Rédige toujours l'antibiorésistance avec les mots « mutation préexistante » et « sélection ».
 - Évite le langage finaliste (« pour s'adapter ») : les mutations surviennent au hasard.
 
+@qcm
+? La coévolution désigne :
+* l'évolution réciproque de deux espèces en interaction
+- l'évolution d'une seule espèce
+- la sélection artificielle
+- l'extinction simultanée de deux espèces
+> Exemple : plantes à fleurs et insectes pollinisateurs.
+? De quelle plante sauvage le maïs cultivé est-il issu ?
+* la téosinte, par sélection artificielle
+- le blé, par hybridation naturelle
+- le riz, par sélection naturelle
+- une mutation unique et récente
+> Domestication au Mexique il y a environ 9 000 ans.
+? Pour Lamarck, la girafe a un long cou parce que :
+* ses ancêtres l'ont étiré et ont transmis ce caractère acquis
+- les girafes à long cou ont été favorisées par la sélection naturelle
+- c'est un pur hasard sans transmission
+- elle a été domestiquée par l'homme
+> Thèse réfutée : les caractères acquis au cours de la vie ne se transmettent pas.
+? Le croisement des voies digestive et respiratoire chez l'humain s'explique :
+* par l'histoire évolutive des vertébrés
+- par une conception optimale
+- par l'alimentation moderne
+- par la sélection artificielle
+> Une structure héritée, pas une organisation idéale.
+? Pourquoi recommande-t-on de ne pas prendre d'antibiotiques contre un virus ?
+* ils n'agissent pas sur les virus et favorisent la résistance bactérienne
+- ils rendent les virus plus résistants
+- ils sont toxiques pour le foie dans tous les cas
+- ils empêchent le système immunitaire de réagir
+> « Les antibiotiques, c'est pas automatique » : limiter leur usage freine l'antibiorésistance.
+
 @chapitre evolution-humaine | L'évolution humaine
 @resume Homo sapiens est une espèce parmi d'autres primates : liens de parenté, arbre phylogénétique, lignée humaine et caractères dérivés.
 @cours
@@ -5983,9 +6255,9 @@ Population mondiale en 2022 ? :: 8 milliards.
 @qcm
 ? Une population augmente de 2 % par an. Le modèle adapté est :
 * exponentiel (suite géométrique de raison 1,02)
-- linéaire
-- logistique décroissant
-- constant
+- linéaire (suite arithmétique de raison 2)
+- logistique (croissance freinée par une limite)
+- constant (population stable)
 > Taux constant ⇒ géométrique.
 ? Le modèle de Verhulst prend en compte :
 - uniquement la natalité
@@ -6156,10 +6428,10 @@ Qu'est-ce qu'une démocratie illibérale ? :: Un régime élu qui affaiblit les 
 Comment vérifier une information ? :: Identifier la source, croiser avec d'autres médias fiables, vérifier la date et le contexte.
 @qcm
 ? Une information vérifiée se reconnaît notamment :
-* à une source identifiable et recoupée par d'autres médias
-- au nombre de partages
-- à un titre choc
-- à l'absence de date
+* à une source identifiable, recoupée par d'autres médias
+- à son grand nombre de partages
+- à son titre accrocheur
+- au nombre d'abonnés de celui qui la publie
 > Le nombre de partages ne prouve rien.
 ? L'état d'urgence illustre la tension entre :
 - économie et écologie
@@ -6266,6 +6538,44 @@ Comment introduire une opinion personnelle ? :: « In my opinion », « As far a
 @conseils
 - Écoute un podcast ou une vidéo en anglais 10 minutes par jour (BBC, NPR, TED) : c'est le meilleur entraînement à la compréhension orale.
 - Prépare pour chaque axe 2 ou 3 exemples précis que tu peux réutiliser à l'écrit et à l'oral.
+
+@qcm
+? Que signifie « to point out » ?
+* souligner, faire remarquer
+- montrer du doigt uniquement
+- sortir
+- viser
+> « The author points out that… »
+? Dans un essai, chaque paragraphe doit contenir :
+* une idée et un exemple
+- trois citations
+- une question
+- une conclusion
+> Une idée par paragraphe, illustrée par un exemple précis.
+? Par quoi remplacer « very good » pour enrichir son expression ?
+* excellent / outstanding
+- more good
+- gooder
+- very very good
+> Varier le vocabulaire est valorisé.
+? Que signifie le plus souvent « issue » ?
+* un problème, une question
+- une sortie
+- une issue de secours
+- un résultat sportif
+> Faux ami : « a burning issue » = une question brûlante.
+? Quel connecteur introduit une conclusion ?
+* All in all
+- Moreover
+- For instance
+- Whereas
+> All in all = tout bien considéré.
+? À l'oral, si l'on cherche ses mots, on peut dire :
+* What I mean is…
+- I am fine, thank you.
+- Goodbye.
+- Of course not.
+> Reformuler montre qu'on sait gérer la communication.
 
 @chapitre connecteurs-en | Connecteurs et expressions utiles
 @resume Les mots de liaison et expressions qui structurent un essai ou une présentation orale.
@@ -6436,6 +6746,50 @@ Traduire « Je me suis fait couper les cheveux » :: I had my hair cut.
 - Le passif est fréquent dans les articles de presse : repère-le dans les textes de compréhension.
 - Pour traduire « on », pense au passif plutôt qu'à « one ».
 
+@qcm
+? The letters ___ yesterday.
+* were sent
+- sent
+- have sent
+- are sending
+> Passif au prétérit : was / were + participe passé.
+? The thief ___ by the police last night.
+* was arrested
+- arrested
+- has arrested
+- is arresting
+> Le voleur subit l'action : passif.
+? Comment traduire « On m'a offert un livre » ?
+* I was given a book.
+- One gave me a book.
+- I gave a book.
+- A book gave me.
+> Passif avec complément de personne en sujet.
+? Comment traduire « Je me suis fait réparer mon vélo » ?
+* I had my bike repaired.
+- I repaired my bike.
+- I made my bike repair.
+- I had repaired my bike.
+> Causatif : have + objet + participe passé.
+? The suspect ___ to be dangerous.
+* is said
+- says
+- said
+- is saying
+> « On dit que le suspect est dangereux. »
+? The film ___ by millions of people since its release.
+* has been seen
+- was seeing
+- has seen
+- is seen
+> Present perfect passif : has been + participe passé.
+? Que signifie « let someone do something » ?
+* laisser quelqu'un faire quelque chose
+- obliger quelqu'un à faire quelque chose
+- faire faire quelque chose par un professionnel
+- empêcher quelqu'un de faire quelque chose
+> « Let me go » : laisse-moi partir.
+
 @chapitre conditionnel-en | Conditionnels, souhaits et regrets
 @resume Les trois types de « if », wish, if only, I'd rather : exprimer l'hypothèse, le souhait et le regret.
 @cours
@@ -6515,6 +6869,44 @@ Traduire « Ce que je veux, c'est partir » :: What I want is to leave.
 @conseils
 - À l'oral, le discours indirect permet de présenter un document : « The journalist explains that… », « The author claims that… ».
 
+@qcm
+? « I will call you », she said. → She said she ___ call me.
+* would
+- will
+- can
+- shall
+> Concordance des temps : will → would.
+? The house ___ I grew up is now a museum.
+* where
+- who
+- whose
+- what
+> Relatif de lieu : where.
+? ___ surprised me was his answer.
+* What
+- That
+- Which
+- Who
+> What = ce qui / ce que.
+? « Do you like jazz? » he asked. → He asked me ___ I liked jazz.
+* if
+- that
+- what
+- do
+> Question fermée rapportée : if / whether.
+? Barack Obama, ___ was elected in 2008, …
+* who
+- that
+- which
+- whose
+> Relative explicative (entre virgules) sur une personne : who, jamais that.
+? Where ___ she work?
+* does
+- do
+- is
+- has
+> Question au présent simple, 3e personne : does + base verbale.
+
 @chapitre irreguliers-en | Verbes irréguliers essentiels
 @resume Les verbes irréguliers les plus fréquents : base, prétérit, participe passé. À connaître par cœur.
 @cours
@@ -6579,10 +6971,10 @@ Qu'est-ce que la Windrush generation ? :: Les migrants caribéens arrivés au Ro
 - frontalier
 > Personne qui demande la protection d'un autre pays.
 ? Ellis Island était :
-- une prison
+- une prison fédérale de la baie de New York
 * le centre d'accueil des immigrants à New York
-- une base militaire
-- un parc d'attractions
+- une base navale de l'armée américaine
+- le premier quartier d'affaires de Manhattan
 > 1892-1954.
 @conseils
 - Prépare un exemple précis de parcours migratoire (personnage historique ou fictif) pour illustrer cet axe.
@@ -6692,10 +7084,10 @@ To go viral :: Devenir viral.
 - jeu en ligne
 > To bully = harceler, brutaliser.
 ? Une « echo chamber » est :
-- un studio d'enregistrement
+- un studio d'enregistrement très sonore
 * un espace où l'on n'entend que des opinions semblables aux siennes
-- une salle de classe
-- un réseau de télévision
+- une salle de débat du Parlement britannique
+- un réseau social réservé aux journalistes
 > Effet renforcé par les algorithmes.
 @conseils
 - Cet axe se combine bien avec l'EMC (désinformation) : réutilise tes exemples.
@@ -6926,6 +7318,44 @@ Niveau visé en LVB ? :: B1.
 - Écoute chaque semaine un journal court en allemand (Tagesschau in 100 Sekunden, Nachrichtenleicht).
 - Apprends des phrases toutes faites pour l'oral : elles te font gagner du temps et de l'assurance.
 
+@qcm
+? Que signifie « Der Text handelt von… » ?
+* Le texte traite de…
+- Le texte a été écrit par…
+- Le texte est trop long.
+- Le texte se termine par…
+> Formule utile pour présenter un document.
+? Les « mots transparents » sont :
+* des mots proches du français (Musik, Politik)
+- des mots qui ne se prononcent pas
+- des verbes irréguliers fréquents
+- des mots empruntés à l'anglais (das Handy)
+> Ils aident à comprendre un texte sans dictionnaire.
+? Pour donner son avis à l'oral, on peut dire :
+* Ich finde, dass…
+- Ich heiße…
+- Es gibt…
+- Ich habe Hunger.
+> Ou « Meiner Meinung nach… ».
+? « Einerseits… andererseits » sert à :
+* nuancer en opposant deux aspects
+- conclure un raisonnement
+- introduire un exemple
+- exprimer une cause
+> D'une part… d'autre part.
+? Après « Ich finde, dass », où se place le verbe conjugué ?
+* à la fin de la proposition
+- en 2e position
+- en 1re position
+- n'importe où
+> « Ich finde, dass das Thema wichtig ist. »
+? Que signifie « Zusammenfassend » ?
+* En résumé
+- En revanche
+- Par exemple
+- D'abord
+> Utile pour conclure à l'écrit comme à l'oral.
+
 @chapitre connecteurs-de | Connecteurs et place du verbe
 @resume Les connecteurs n'ont pas tous le même effet sur la place du verbe : coordination, adverbes et subordination.
 @cours
@@ -7122,6 +7552,56 @@ Traduire « Pourriez-vous m'aider ? » :: Könnten Sie mir helfen?
 > Konjunktiv II de haben : hätte.
 @conseils
 - Utilise le Konjunktiv II dans tes expressions écrites (« Ich würde… », « Es wäre besser, wenn… ») : c'est valorisé.
+
+@qcm
+? Mettre au passif présent : « Man repariert das Auto. »
+* Das Auto wird repariert.
+- Das Auto ist repariert.
+- Das Auto wurde repariert.
+- Das Auto würde repariert.
+> Passif présent : werden conjugué au présent + participe passé.
+? Au passif, le complément d'agent (une personne) est introduit par :
+* von + datif
+- durch + datif
+- mit + accusatif
+- bei + datif
+> « Das Buch wurde von einem Studenten geschrieben. »
+? Konjunktiv II de « sein » à la 1re personne du singulier :
+* ich wäre
+- ich war
+- ich sei
+- ich würde
+> wäre = serais.
+? Konjunktiv II de « haben » à la 1re personne du pluriel :
+* wir hätten
+- wir hatten
+- wir haben
+- wir hättet
+> hätten = aurions.
+? « Ich ___ gern nach Berlin fahren. » (souhait)
+* würde
+- werde
+- wurde
+- wird
+> würde + infinitif exprime le conditionnel.
+? Traduire « Si j'avais su, je serais venu. »
+* Wenn ich das gewusst hätte, wäre ich gekommen.
+- Wenn ich das wusste, würde ich kommen.
+- Wenn ich das weiß, komme ich.
+- Wenn ich das gewusst habe, bin ich gekommen.
+> Irréel du passé : hätte / wäre + participe passé.
+? Formule polie : « ___ Sie mir bitte helfen? »
+* Könnten
+- Konnten
+- Kann
+- Können ich
+> Konjunktiv II de können : politesse.
+? Passif au parfait : « Das Haus ___ gebaut worden. »
+* ist
+- hat
+- wird
+- wurde
+> Parfait du passif : sein + participe + worden.
 
 @chapitre verbes-forts-de | Verbes forts essentiels
 @resume Les verbes irréguliers les plus fréquents : infinitif, prétérit, participe passé (avec auxiliaire).
@@ -7517,14 +7997,64 @@ Qu'est-ce que la méthode de la feuille blanche ? :: Écrire tout ce qu'on sait 
 > Récupération active + espacement.
 ? Mélanger plusieurs chapitres dans un entraînement :
 * améliore la capacité à choisir la bonne méthode le jour du contrôle
-- est inutile
-- doit être évité
-- ne marche qu'en langues
+- fait baisser les notes à long terme
+- embrouille la mémoire et doit être évité
+- ne fonctionne qu'en langues vivantes
 > C'est l'effet d'entrelacement.
 @conseils
 - Utilise chaque jour l'onglet « Réviser aujourd'hui » : 15 à 20 minutes suffisent pour entretenir ta mémoire.
 - Après chaque QCM, refais tes erreurs 2 jours plus tard.
 - Planifie tes contrôles dans « Mes contrôles » : l'application te donne un plan jour par jour.
+
+@qcm
+? Relire plusieurs fois sa fiche donne surtout :
+- une mémorisation solide à long terme
+* une impression de maîtrise souvent trompeuse
+- une meilleure réussite aux exercices
+- un gain de temps
+> C'est l'illusion de maîtrise : le cours paraît familier sans être vraiment su.
+? Quand faut-il revoir une flashcard que l'on vient de rater ?
+* le jour même ou le lendemain
+- dans un mois
+- jamais, elle est perdue
+- seulement la veille du contrôle
+> En répétition espacée, une carte ratée revient très vite.
+? La technique Feynman consiste à :
+* expliquer la notion simplement, comme à quelqu'un qui ne la connaît pas
+- recopier son cours au propre avec des couleurs
+- surligner les mots importants du cours
+- relire le cours à voix basse plusieurs fois
+> Expliquer simplement révèle ce que l'on n'a pas compris.
+? Pour préparer un contrôle qui a lieu dans 10 jours, le plus efficace est de :
+- tout réviser la veille au soir
+* répartir de courtes séances où l'on se teste sur plusieurs jours
+- relire le cours chaque soir sans s'interroger
+- attendre de recevoir un sujet type
+> Espacement et récupération active.
+? Après un QCM raté, la meilleure réaction est de :
+- passer directement à un autre chapitre
+* lire les explications, puis refaire ses erreurs deux jours plus tard
+- refaire immédiatement le même QCM jusqu'à 20/20
+- relire toute la fiche le soir même uniquement
+> Refaire tout de suite mesure la mémoire à court terme ; deux jours plus tard, on vérifie la vraie mémorisation.
+? Pendant une séance de travail, un téléphone posé à côté de soi, même silencieux :
+* réduit l'attention disponible
+- n'a aucun effet
+- améliore la concentration
+- aide à retenir
+> Plusieurs études montrent une baisse des performances même sans notification.
+? La courbe de l'oubli montre que, sans révision :
+- on n'oublie rien pendant un mois
+* on oublie une grande partie des informations en quelques jours
+- on oublie seulement les dates
+- la mémoire s'améliore avec le temps
+> Ebbinghaus : l'oubli est rapide au début, puis ralentit.
+? La métacognition, c'est :
+- apprendre par cœur
+* évaluer ce que l'on sait et la façon dont on apprend
+- travailler en groupe
+- utiliser des couleurs
+> Exemple : estimer sa note avant un QCM, puis comparer avec le résultat.
 
 @chapitre organisation | S'organiser pendant l'année de Terminale
 @resume Calendrier du bac, planning hebdomadaire, gestion du stress et de Parcoursup.
@@ -7553,6 +8083,56 @@ Coefficient du Grand oral ? :: 10.
 - Fixe-toi un objectif chiffré par matière (ex. : 14/20 de moyenne en maths) et suis-le dans l'onglet Notes.
 - Prévois des pauses : la régularité bat l'intensité.
 
+@qcm
+? Quelle phase de Parcoursup commence fin mai ou début juin ?
+* les réponses des formations
+- la formulation des vœux
+- l'inscription au bac
+- les résultats du bac
+> Les vœux se formulent de janvier à mars ; les réponses arrivent à partir de fin mai / juin.
+? Quand ont lieu les épreuves de spécialité du bac général ?
+- en mars
+* en juin
+- en septembre
+- en décembre
+> Elles ont lieu en juin, comme la philosophie et le Grand oral.
+? Quel est le coefficient de l'épreuve de philosophie ?
+- 4
+* 8
+- 16
+- 10
+> Philosophie : coefficient 8.
+? Quel est le coefficient du Grand oral ?
+- 2
+- 6
+* 10
+- 16
+> Grand oral : coefficient 10.
+? La cohérence cardiaque consiste à :
+* respirer lentement (5 s d'inspiration, 5 s d'expiration)
+- courir quelques minutes pour se défouler
+- boire une boisson énergisante
+- retenir sa respiration le plus longtemps possible
+> Elle calme le rythme cardiaque et réduit le stress avant une épreuve.
+? Sur Parcoursup, la formulation des vœux a lieu :
+* de janvier à mars
+- en juin
+- en septembre
+- après les résultats du bac
+> Il faut ensuite confirmer ses vœux avant la date limite.
+? Pour un planning hebdomadaire réaliste en Terminale, il vaut mieux :
+* prévoir des séances courtes et régulières, avec du repos
+- tout concentrer sur le week-end
+- travailler 6 heures chaque soir sans pause
+- ne réviser que les matières que l'on préfère
+> La régularité est plus efficace que l'intensité.
+? Quel est le coefficient de l'histoire-géographie dans le contrôle continu ?
+- 2
+* 6
+- 8
+- 16
+> Histoire-géographie, enseignement scientifique, langues et EPS : coefficient 6 chacun.
+
 @theme Réussir les épreuves
 @chapitre methode-maths | Réussir une épreuve de mathématiques
 @resume Rédaction, gestion du temps, calculatrice et pièges récurrents de l'épreuve de spécialité maths (4 h).
@@ -7577,6 +8157,80 @@ Peut-on utiliser un résultat qu'on n'a pas démontré ? :: Oui, en l'admettant 
 - Fais au moins 3 sujets complets en conditions réelles avant le bac.
 - Garde 10 minutes à la fin pour relire.
 
+@qcm
+? Au bac de maths, une réponse juste mais non justifiée :
+- rapporte tous les points
+* rapporte peu ou pas de points
+- est acceptée si la calculatrice la confirme
+- fait perdre des points sur toute la copie
+> La justification fait partie de la réponse attendue.
+? Pour utiliser le corollaire du TVI, il faut citer :
+* la continuité, la stricte monotonie et l'encadrement de la valeur
+- seulement la continuité de la fonction
+- seulement le signe de la dérivée
+- les limites aux bornes de l'intervalle
+> Les trois hypothèses doivent apparaître dans la rédaction.
+? Le correcteur attend dans une démonstration par récurrence :
+* l'initialisation, l'hérédité et la conclusion clairement rédigées
+- uniquement le résultat final encadré
+- un tableau de valeurs des premiers termes
+- une vérification à la calculatrice
+> Chaque étape rapporte des points.
+? Une probabilité calculée vaut 1,3. Que faut-il en conclure ?
+* il y a une erreur : une probabilité est entre 0 et 1
+- c'est possible si l'événement est presque certain
+- il suffit d'arrondir le résultat à 1
+- le résultat est en fait une espérance
+> Vérifier la cohérence d'un résultat évite de perdre des points.
+? Quand on divise une inégalité par un nombre négatif (comme \(\ln 0{,}8\)) :
+* on change le sens de l'inégalité
+- on garde le sens
+- c'est interdit
+- on prend la valeur absolue
+> \(\ln q\lt0\) pour \(0\lt q\lt1\) : piège classique des seuils.
+? Quelle expression doit apparaître dans la rédaction d'une récurrence ?
+* « hypothèse de récurrence »
+- « par l'absurde »
+- « contraposée »
+- « corollaire »
+> On suppose la propriété vraie pour un rang \(n\) fixé.
+? Avant de résoudre \(\ln(2x-1)=3\), la première étape est de :
+* déterminer le domaine : \(2x-1\gt0\)
+- appliquer l'exponentielle sans condition
+- dériver les deux membres
+- calculer la limite en \(+\infty\)
+> Toujours commencer par le domaine de définition.
+? Dans un énoncé, « Montrer que » signifie que :
+* le résultat est donné et il faut le démontrer
+- il faut trouver le résultat seul
+- on peut répondre par oui ou non
+- la calculatrice suffit
+> Le résultat est connu : seule la démonstration rapporte des points.
+? En fin d'épreuve, il est utile de garder du temps pour :
+* relire et vérifier la cohérence des résultats
+- tout recopier au propre
+- commencer un nouvel exercice
+- faire le brouillon de la première question
+> 10 minutes de relecture rattrapent souvent des erreurs.
+? Pour justifier une loi binomiale, la phrase doit contenir :
+* « répétitions identiques et indépendantes d'une épreuve de Bernoulli »
+- « événements deux à deux incompatibles »
+- « loi uniforme sur un intervalle »
+- « tirages successifs sans remise »
+> C'est la phrase attendue chaque année.
+? La calculatrice donne \(P(X\leq k)\). Pour obtenir \(P(X\geq3)\), on calcule :
+* \(1-P(X\leq2)\)
+- \(1-P(X\leq3)\)
+- \(P(X\leq3)\)
+- \(P(X\leq2)\)
+> \(P(X\geq3)=1-P(X\lt3)=1-P(X\leq2)\).
+? Une aire calculée par une intégrale est négative. Cela indique :
+* une erreur, ou une fonction négative (il faut prendre l'opposé)
+- que l'aire est réellement négative
+- qu'il faut arrondir le résultat
+- que la fonction n'est pas continue
+> Une aire est toujours positive.
+
 @chapitre methode-pc | Réussir une épreuve de physique-chimie
 @resume Analyser un document, rédiger un raisonnement, résoudre une question ouverte, maîtriser unités et chiffres significatifs.
 @cours
@@ -7599,6 +8253,80 @@ Quand un résultat est-il compatible avec la valeur de référence ? :: Quand le
 - Dans une question ouverte, écris toutes tes pistes : la démarche est notée.
 - Vérifie toujours l'ordre de grandeur de ton résultat.
 
+@qcm
+? Dans un calcul de physique-chimie, on écrit d'abord :
+* l'expression littérale (la formule)
+- le résultat numérique
+- l'unité seule
+- la conclusion
+> Formule littérale, puis application numérique, puis résultat avec unité.
+? Un résultat donné sans unité :
+* est incomplet et perd des points
+- est accepté
+- est toujours faux
+- compte double
+> L'unité fait partie du résultat.
+? Combien de chiffres significatifs possède 0,0450 ?
+- 2
+* 3
+- 4
+- 5
+> Les zéros de tête ne comptent pas ; le zéro final compte.
+? Combien de chiffres significatifs possède \(1{,}50\times10^{3}\) ?
+- 2
+* 3
+- 4
+- 1
+> 1, 5 et 0 : trois chiffres significatifs.
+? Pour comparer un résultat à une valeur de référence, on utilise :
+* le z-score \(\frac{|x-x_{\text{ref}}|}{u(x)}\)
+- la moyenne des deux valeurs
+- l'arrondi à l'unité
+- la somme des deux valeurs
+> On compare l'écart à l'incertitude-type.
+? Un résultat est jugé compatible avec la référence si le z-score est :
+* inférieur à 2
+- supérieur à 2
+- égal à 0 exactement
+- négatif
+> Convention du programme : accord si z < 2.
+? Dans une résolution de problème (question ouverte) :
+* une démarche incomplète mais cohérente rapporte des points
+- seul le résultat final compte
+- il faut écrire au moins une page
+- on n'a pas le droit de faire d'hypothèses
+> Les compétences « s'approprier » et « analyser » sont notées.
+? Combien font 250 mL en litres ?
+* 0,250 L
+- 2,5 L
+- 25 L
+- 0,0250 L
+> 1 L = 1 000 mL.
+? Combien font 20 °C en kelvins ?
+* 293 K
+- 253 K
+- 20 K
+- 373 K
+> T(K) = θ(°C) + 273.
+? Combien font 650 nm en mètres ?
+* \(6{,}50\times10^{-7}\) m
+- \(6{,}50\times10^{-9}\) m
+- \(6{,}50\times10^{-6}\) m
+- \(6{,}50\times10^{-5}\) m
+> 1 nm = \(10^{-9}\) m, donc 650 nm = \(650\times10^{-9}\) m.
+? Valider un résultat, c'est notamment :
+* vérifier son ordre de grandeur et son unité
+- le recopier une seconde fois
+- l'encadrer en couleur
+- l'arrondir à l'entier le plus proche
+> Un ordre de grandeur absurde signale une erreur de conversion.
+? Comment note-t-on l'incertitude-type sur une grandeur \(x\) ?
+* \(u(x)\)
+- \(x^2\)
+- \(\%x\)
+- \(\Delta^2x\)
+> On écrit le résultat \(x=(x_{\text{mes}}\pm u(x))\) unité.
+
 @chapitre methode-hg | Réussir l'histoire-géographie : composition, étude de document, croquis
 @resume Les méthodes des exercices d'histoire-géographie évalués en contrôle continu.
 @cours
@@ -7620,6 +8348,68 @@ Comment organiser la légende d'un croquis ? :: En parties numérotées qui suiv
 - Chaque argument de composition = une idée + un exemple daté et localisé.
 - Entraîne-toi aux croquis types avec les chapitres de géographie de l'application.
 
+@qcm
+? Une introduction de composition contient :
+* contexte, définitions, bornes, problématique et annonce du plan
+- seulement l'annonce du plan
+- un résumé de la conclusion
+- une citation obligatoire et sa source
+> Ce sont les cinq éléments attendus.
+? Présenter un document, c'est indiquer :
+* sa nature, son auteur, sa date et son contexte
+- son nombre de lignes
+- seulement son titre
+- ce qu'on en pense
+> Ces informations permettent ensuite le regard critique.
+? Un croquis doit toujours comporter :
+* un titre, une légende organisée et une nomenclature lisible
+- une photographie et sa légende
+- un texte rédigé d'une page
+- une frise chronologique détaillée
+> Sans titre ni légende organisée, un croquis perd beaucoup de points.
+? La légende d'un croquis doit être :
+* organisée en parties qui suivent un plan
+- une liste alphabétique
+- écrite à l'encre rouge
+- placée au milieu de la carte
+> Chaque partie de la légende correspond à une idée.
+? Pour représenter un flux sur un croquis, on utilise :
+* une flèche
+- un aplat de couleur
+- un point
+- un hachurage
+> Flèche = mouvement (marchandises, migrations…).
+? Pour représenter un espace (une région, une ZEE), on utilise :
+* un aplat de couleur ou un hachurage
+- une flèche orientée
+- un trait fin
+- un symbole ponctuel
+> Les figurés de surface représentent des espaces.
+? Un argument de composition est solide s'il contient :
+* une idée et un exemple précis, daté et localisé
+- uniquement une date importante
+- une opinion personnelle argumentée
+- une question rhétorique
+> Idée + exemple + date : la règle de base.
+? Exercer un regard critique sur un document, c'est :
+* identifier le point de vue du document et ses limites
+- dire si le document est bien écrit
+- recopier les passages importants
+- résumer le document en une phrase
+> On confronte le document à ses connaissances.
+? Une problématique de composition est :
+* une question qui pose un problème et guide le développement
+- le titre du sujet recopié tel quel
+- la date de début de la période étudiée
+- la réponse donnée en conclusion
+> Elle donne un fil directeur au plan.
+? La conclusion d'une composition :
+* répond à la problématique et peut ouvrir sur une autre question
+- annonce le plan du développement
+- recopie l'introduction
+- n'est pas nécessaire si le développement est complet
+> Réponse + ouverture.
+
 @chapitre grand-oral | Le Grand oral
 @resume Épreuve de 20 minutes, coefficient 10 : présenter une question liée à tes spécialités, puis échanger avec le jury et parler de ton projet d'orientation.
 @cours
@@ -7639,8 +8429,8 @@ Coefficient du Grand oral ? :: 10.
 ? Pendant les 5 premières minutes du Grand oral, le candidat :
 * présente sa question debout, sans notes
 - répond aux questions du jury
-- parle de son orientation
-- lit sa fiche
+- présente son projet d'orientation
+- lit la fiche préparée pendant les 20 minutes
 > Il peut s'appuyer sur un support remis au jury.
 @exo Préparer une question de Grand oral
 Question : « Comment la physique explique-t-elle le réchauffement climatique ? ». Construis le plan de ta présentation de 5 minutes.
@@ -7654,6 +8444,55 @@ Question : « Comment la physique explique-t-elle le réchauffement climatique ?
 @conseils
 - Prépare tes deux questions dès le début de l'année et teste-les sur tes proches.
 - Utilise le Prof IA pour te poser des questions comme le jury.
+@qcm
+? Combien de questions le candidat prépare-t-il pour le Grand oral ?
+- une seule, imposée par le jury
+* deux, dont le jury choisit une
+- trois, dont il choisit une
+- cinq, tirées au sort
+> Le jury choisit l'une des deux questions présentées.
+? De combien de temps de préparation dispose-t-on avant de passer ?
+- 5 minutes
+* 20 minutes
+- 1 heure
+- aucun
+> 20 minutes pour organiser ses idées et préparer un support.
+? Sur quoi portent les questions du Grand oral ?
+* sur une ou les deux spécialités
+- uniquement sur la philosophie
+- sur l'histoire-géographie
+- sur le sport
+> Elles sont liées aux enseignements de spécialité.
+? Que peut remettre le candidat au jury ?
+* un support préparé pendant les 20 minutes (schéma, formule…)
+- un diaporama projeté sur écran
+- son cahier de cours annoté
+- une vidéo enregistrée à l'avance
+> Le support est facultatif et réalisé pendant la préparation.
+? Sur quoi portent les 5 dernières minutes de l'épreuve ?
+* le projet d'orientation
+- une question de culture générale
+- une langue vivante
+- la correction de la présentation
+> Le candidat explique en quoi la question éclaire son projet.
+? Une bonne question de Grand oral est :
+* problématisée et liée aux spécialités
+- une simple définition
+- une question fermée (oui / non)
+- sans lien avec le programme
+> Exemple : « Les mathématiques peuvent-elles modéliser une épidémie ? ».
+? Pour gagner en aisance à l'oral, il est conseillé de :
+* s'entraîner à voix haute et se filmer
+- apprendre un texte mot à mot
+- lire ses notes au jury
+- parler le plus vite possible
+> L'entraînement à voix haute révèle les hésitations.
+? Lequel de ces critères est évalué au Grand oral ?
+* la qualité de l'interaction avec le jury
+- la tenue vestimentaire
+- l'écriture
+- la longueur du support
+> Qualité orale, prise de parole, connaissances, interaction, argumentation.
 
 </script>
 
@@ -7812,7 +8651,7 @@ async function loadAll(){
 
 /* ---------- Progression (navigateur + synchronisation Claude) ---------- */
 const KEY='capterm-progress-v1';
-const blank=()=>({v:1,updatedAt:0,quiz:{},errors:{},cards:{},seen:{},exos:{},kinds:{},hist:[],controls:[],plan:{},days:{},settings:{coef:true,welcome:true},last:null,pomo:{cfg:{},log:{}},grades:[],sujets:{},corrections:[]});
+const blank=()=>({v:1,updatedAt:0,quiz:{},errors:{},cards:{},seen:{},exos:{},kinds:{},hist:[],controls:[],plan:{},days:{},settings:{coef:true,welcome:true},last:null,pomo:{cfg:{},log:{}},grades:[],sujets:{},corrections:[],qrecent:{}});
 let P=blank();
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)P=Object.assign(blank(),JSON.parse(s))}catch(e){}}
 function save(){P.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}scheduleCloud();sideRefresh()}
@@ -7866,48 +8705,312 @@ function chapterCards(ch){
   c.forEach(x=>{x.chap=ch.id;x.key=ch.id+':'+hsh(x.kind+x.front)});
   return cardCache[ch.id]=c;
 }
-function mk(ch,kind,q,opts,e){const o=[...new Set(opts)];return{chap:ch.id,kind,q,o,a:0,e,key:ch.id+'#'+hsh(q)}}
+/* ===== Banque de QCM : questions générées, questions calculées aléatoires, sans répétition ===== */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nzi=(a,b)=>{let x;do{x=ri(a,b)}while(x===0);return x};
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const comb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const arrg=(n,k)=>{let r=1;for(let i=0;i<k;i++)r*=n-i;return r};
+const fact=n=>n<=1?1:n*fact(n-1);
+const modpow=(b,e,m)=>{let r=1;b%=m;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+const tn=(x,d=2)=>{const r=Math.round(x*10**d)/10**d;const [ip,fp]=String(Math.abs(r)).split('.');return(r<0?'-':'')+ip.replace(/\B(?=(\d{3})+(?!\d))/g,'\\,')+(fp?'{,}'+fp:'')};
+const cxD=(re,im)=>{const is=im===1?'i':im===-1?'-i':tn(im)+'i';if(!im)return tn(re);return re?tn(re)+(im>0?'+':'')+is:is};
+const M=s=>'\\('+s+'\\)';
+const cT=k=>k===1?'':k===-1?'-':tn(k);
+const fracT=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?String(p):(p<0?'-':'')+'\\dfrac{'+Math.abs(p)+'}{'+q+'}'};
+const polyT=ts=>{let s='';ts.forEach(([c,v])=>{if(!c)return;const a=Math.abs(c);s+=(c<0?'-':s?'+':'')+(a===1&&v?'':tn(a))+v});return s||'0'};
+const linT=(a,b,v='x')=>polyT([[a,v],[b,'']]);
+const cx=(a,b)=>{if(!b)return String(a);const im=(b===1?'':b===-1?'-':String(b))+'i';return a?a+(b>0?'+':'')+im:im};
+const piT=(k,d)=>{const g=gcd(k,d);k/=g;d/=g;const num=k===1?'\\pi':k===-1?'-\\pi':k+'\\pi';return d===1?num:(k<0?'-':'')+'\\dfrac{'+num.replace('-','')+'}{'+d+'}'};
+const normQ=s=>strip(String(s)).toLowerCase().replace(/\\[a-z]+/g,m=>m).replace(/\s+/g,' ').trim();
+function mkQ(chap,kind,q,correct,dist,e,key){
+  const seen=new Set([normQ(correct)]),o=[correct];
+  for(const d of dist||[]){if(d==null)continue;const k=normQ(d);if(!k||seen.has(k)||/NaN|undefined|Infinity/.test(d))continue;seen.add(k);o.push(d);if(o.length===4)break}
+  if(o.length<3||/NaN|undefined|Infinity/.test(correct))return null;
+  return{chap,kind,q,o,a:0,e:e||'',key:chap+'#'+(key||hsh(q+'|'+correct))};
+}
+function numVariants(c){
+  const m=String(c).match(/^\\\((-?(?:\d|\\,)+(?:\{,\}\d+)?)(.*)\\\)$/);if(!m)return[];
+  const v=parseFloat(m[1].replace(/\\,/g,'').replace('{,}','.'));if(isNaN(v))return[];
+  const dec=(m[1].split('{,}')[1]||'').length,out=[];
+  [v*2,v/2,v*10,v/10,v+1,v-1,-v,v*3,v+2].forEach(x=>{if(x!==v&&isFinite(x))out.push('\\('+tn(x,Math.max(dec,x%1?3:0))+m[2]+'\\)')});
+  return out;
+}
+const G=(q,c,d,e)=>{const r=mkQ('','calc',q,c,[...(d||[]),...shuffle(numVariants(c))],e);return r&&r.o.length===4?r:null};
+function shapeScore(c,x){
+  const hm=s=>/\\\(|\\\[/.test(s),L=s=>strip(s).length,isNum=s=>/^[\s\-−+]*\d[\d\s.,]*\s*\S{0,8}$/.test(strip(s));
+  let sc=0;if(hm(c)===hm(x))sc+=2;if(isNum(c)===isNum(x))sc+=2;const r=L(x)/Math.max(1,L(c));sc+=r>.5&&r<2?2:r>.33&&r<3?1:0;return sc;
+}
+function pickDist(correct,pools,n=3,minScore=3){
+  const cn=normQ(correct),seen=new Set([cn]),out=[];
+  pools.forEach((pool,pi)=>{if(out.length>=n)return;const last=pi===pools.length-1;
+    shuffle(pool).map(x=>({x,s:shapeScore(correct,x)+Math.random()})).sort((a,b)=>b.s-a.s).forEach(c=>{
+      if(out.length>=n)return;const k=normQ(c.x);if(!k||seen.has(k)||(k.length>3&&(k.includes(cn)||cn.includes(k))))return;if(c.s<minScore&&!last)return;seen.add(k);out.push(c.x)})});
+  return out.length>=n?out:null;
+}
+function dateVariants(s){
+  const out=new Set(),Y=/\b(1\d{3}|20\d{2})\b/g,ys=[...s.matchAll(Y)].map(m=>+m[1]);
+  if(ys.length){for(const d of shuffle([-1,1,-2,2,-3,3,-4,4,-5,5,-7,7,-10,10])){if(ys.some(y=>y+d>2026))continue;out.add(s.replace(Y,m=>String(+m+d)));if(out.size>=3)break}return[...out]}
+  const m=s.match(/\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?/);if(!m)return[];
+  const raw=m[0],v=parseFloat(raw.replace(/[ \u00a0\u202f]/g,'').replace(',','.'));
+  const f=x=>raw.includes(',')?String(Math.round(x*10)/10).replace('.',','):x>=10000?Math.round(x).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '):String(Math.round(x));
+  for(const k of shuffle([.5,2,1.5,3,.7,.3,4])){const t=f(v*k);if(t!==raw&&parseFloat(t.replace(/\s/g,'').replace(',','.'))>0)out.add(s.replace(raw,t));if(out.size>=3)break}
+  return[...out];
+}
 function genQuestions(ch){
-  const S=SBY[ch.sid],out=[];
-  ch.dates.forEach((d,i)=>{
-    const y=parseYear(d.d);
-    const others=S.pool.dates.filter(x=>x.d!==d.d&&x.e!==d.e);
-    if(others.length<3)return;
-    if(i%2===0){
-      const near=others.filter(x=>x.y!=null&&y!=null).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y));
-      const cand=[...new Set((near.length>=6?near.slice(0,8):others).map(x=>x.d))];
-      if(cand.length<3)return;
-      out.push(mk(ch,'date','Quand ? '+d.e,[d.d,...pick(cand,3)],d.d+' : '+d.e));
-    }else{
-      const ev=[...new Set(others.map(x=>x.e))];if(ev.length<3)return;
-      out.push(mk(ch,'date','Que se passe-t-il : '+d.d+' ?',[d.e,...pick(ev,3)],d.d+' : '+d.e));
-    }
+  const S=SBY[ch.sid],out=[],add=q=>{if(q)out.push(q)};
+  const same=S.chapters.filter(c=>c.theme===ch.theme&&c!==ch),rest=S.chapters.filter(c=>c.theme!==ch.theme);
+  const tiers=fn=>[fn(ch),same.flatMap(fn),rest.flatMap(fn)];
+  const short=(x,n)=>strip(x).length<=n;
+  ch.dates.forEach(d=>{const y=parseYear(d.d),ex='**'+d.d+'** : '+d.e;
+    let dv=dateVariants(d.d);if(dv.length<3)dv=pickDist(d.d,tiers(c=>c.dates.filter(x=>x.d!==d.d).map(x=>x.d)),3,4)||[];
+    add(mkQ(ch.id,'date','À quelle date ? '+d.e,d.d,dv,ex,'d1'+hsh(d.e)));
+    const dist=(a,b)=>a==null||b==null?1e9:Math.abs(Math.sign(a)*Math.log10(1+Math.abs(a))-Math.sign(b)*Math.log10(1+Math.abs(b)))*1000+Math.abs(a-b)/1000;
+    const evs=S.chapters.flatMap(c=>c.dates.filter(x=>x!==d&&parseYear(x.d)!==y&&x.e!==d.e).map(x=>({e:x.e,s:dist(parseYear(x.d),y)-(c===ch?40:c.theme===ch.theme?15:0)+Math.random()*25})));
+    add(mkQ(ch.id,'date','Quel événement correspond à cette date : '+d.d+' ?',d.e,evs.sort((a,b)=>a.s-b.s).slice(0,6).map(x=>x.e),ex,'d2'+hsh(d.e)));
   });
-  ch.vocab.forEach((v,i)=>{
-    const others=S.pool.vocab.filter(x=>x.m!==v.m&&x.d!==v.d);if(others.length<3)return;
-    if(i%2===0)out.push(mk(ch,'vocab','Que désigne « '+v.m+' » ?',[v.d,...pick(others,3).map(x=>x.d)],'**'+v.m+'** : '+v.d));
-    else out.push(mk(ch,'vocab','Quel mot correspond à : « '+v.d+' » ?',[v.m,...pick(others,3).map(x=>x.m)],'**'+v.m+'** : '+v.d));
+  ch.vocab.forEach(v=>{const ex='**'+v.m+'** : '+v.d;
+    add(mkQ(ch.id,'vocab','Que signifie « '+v.m+' » ?',v.d,pickDist(v.d,tiers(c=>c.vocab.filter(x=>x.m!==v.m).map(x=>x.d)),3,3),ex,'v1'+hsh(v.m)));
+    add(mkQ(ch.id,'vocab','Quel terme correspond à cette définition : « '+v.d+' » ?',v.m,pickDist(v.m,tiers(c=>c.vocab.filter(x=>x.m!==v.m).map(x=>x.m)),3,3),ex,'v2'+hsh(v.m)));
   });
-  ch.cours.filter(x=>x.type==='citation'&&x.titre).forEach(x=>{
-    const a=x.titre.replace(/\s*\(.*\)$/,'');const others=[...new Set(S.pool.cit.map(c=>c.a).filter(n=>n!==a))];if(others.length<3)return;
-    out.push(mk(ch,'citation','Qui a écrit : '+x.texte+' ?',[a,...pick(others,3)],x.titre+' : '+x.texte));
-  });
-  return out.filter(q=>q.o.length>=3);
+  const auth=t=>t.replace(/\s*\(.*\)$/,'').trim();
+  ch.cours.filter(x=>x.type==='citation'&&x.titre).forEach(x=>{const a=auth(x.titre);
+    add(mkQ(ch.id,'citation','Qui est l\'auteur de cette citation : '+x.texte+' ?',a,pickDist(a,tiers(c=>c.cours.filter(y=>y.type==='citation'&&y.titre&&auth(y.titre)!==a).map(y=>auth(y.titre))),3,0),x.titre+' : '+x.texte,'c1'+hsh(x.texte)))});
+  ch.cours.filter(x=>x.type==='formule'&&x.titre&&short(x.texte,170)).forEach(x=>{
+    add(mkQ(ch.id,'cours','Quelle est la bonne formule : « '+strip(x.titre)+' » ?',x.texte,pickDist(x.texte,tiers(c=>c.cours.filter(y=>y.type==='formule'&&y!==x&&short(y.texte,170)).map(y=>y.texte)),3,3),'**'+x.titre+'** : '+x.texte,'f1'+hsh(x.titre)))});
+  const DG=['def','prop','theo','notion','repere'];
+  ch.cours.filter(x=>DG.includes(x.type)&&x.titre&&short(x.texte,240)&&!/^(définitions?|problématiques?)$/i.test(x.titre.trim())).forEach(x=>{
+    add(mkQ(ch.id,'cours',`Chapitre « ${ch.title} » · ${LABEL[x.type]} « ${strip(x.titre)} » : quel énoncé lui correspond ?`,x.texte,pickDist(x.texte,tiers(c=>c.cours.filter(y=>DG.includes(y.type)&&y!==x&&short(y.texte,240)).map(y=>y.texte)),3,3),'**'+x.titre+'** : '+x.texte,'p1'+hsh(x.titre)))});
+  ch.cours.filter(x=>x.type==='auteur'&&x.titre&&short(x.texte,320)).forEach(x=>{const nm=x.titre.split('—')[0].trim();
+    add(mkQ(ch.id,'cours',`Chapitre « ${ch.title} » : quelle idée défend ${nm} ?`,x.texte,pickDist(x.texte,tiers(c=>c.cours.filter(y=>y.type==='auteur'&&y.titre.split('—')[0].trim()!==nm&&short(y.texte,320)).map(y=>y.texte)),3,2),'**'+x.titre+'** : '+x.texte,'a1'+hsh(x.titre)))});
+  return out;
+}
+function dynQuestions(ch,n){
+  const gens=GEN[ch.id]||[];if(!gens.length)return[];const out=[],seen=new Set();let tries=0;
+  while(out.length<n&&tries<n*6){tries++;let q=null;try{q=one(gens)()}catch(e){q=null}if(!q)continue;const k=normQ(q.q);if(seen.has(k))continue;seen.add(k);
+    out.push(Object.assign(q,{chap:ch.id,kind:'calc',key:ch.id+'#n'+hsh(q.q+'|'+q.o[0])}))}
+  return out;
 }
 function baseQuestions(ch){return ch.qcm.map(q=>({chap:ch.id,kind:'cours',q:q.q,o:q.o,a:q.a,e:q.e,key:ch.id+'#'+hsh(q.q)}))}
-function weightedPick(list,n){return list.map(q=>({q,w:Math.random()+(P.errors[q.key]?1.5:0)})).sort((a,b)=>b.w-a.w).slice(0,n).map(x=>x.q)}
+function recentKeys(ids){const s=new Set();ids.forEach(id=>((P.qrecent||{})[id]||[]).forEach(k=>s.add(id+'#'+k)));return s}
+function freshSort(list,recent){return list.map(q=>({q,w:Math.random()+(P.errors[q.key]?1.2:0)-(recent.has(q.key)?3:0)})).sort((a,b)=>b.w-a.w).map(x=>x.q)}
+const groupOf=q=>q.key.replace(/#(d1|d2|v1|v2)/,'#~');
 function chapterQuiz(ch,N=10){
-  const base=baseQuestions(ch),gen=genQuestions(ch);
-  let nGen=Math.min(gen.length,Math.max(N-base.length,Math.round(N*.3)));
-  let nBase=Math.min(base.length,N-nGen);
-  if(nBase+nGen<N)nGen=Math.min(gen.length,N-nBase);
-  return shuffle([...weightedPick(base,nBase),...weightedPick(gen,nGen)]);
+  const recent=recentKeys([ch.id]);
+  const base=freshSort(baseQuestions(ch),recent),stat=freshSort(genQuestions(ch),recent),dyn=dynQuestions(ch,N);
+  const nBase=Math.min(base.length,Math.round(N*.4)),nDyn=Math.min(dyn.length,Math.round(N*(base.length+stat.length<N?.6:.3)));
+  const chosen=[],gs=new Set(),qs=new Set();
+  const take=q=>{if(chosen.length>=N)return;const g=groupOf(q),k=normQ(q.q);if(gs.has(g)||qs.has(k))return;gs.add(g);qs.add(k);chosen.push(q)};
+  const order=[...base.slice(0,nBase),...dyn.slice(0,nDyn),...shuffle(stat),...base.slice(nBase),...dyn.slice(nDyn)];
+  order.filter(q=>!recent.has(q.key)).forEach(take);order.forEach(take);
+  return shuffle(chosen);
 }
+function chapterPoolSize(ch){return baseQuestions(ch).length+genQuestions(ch).length+((GEN[ch.id]||[]).length?Infinity:0)}
 function mixedQuiz(chIds,N){
   const per=Math.max(1,Math.ceil(N/chIds.length));let all=[];
   shuffle(chIds).forEach(id=>{all=all.concat(chapterQuiz(CH[id],per))});
   return shuffle(all).slice(0,N);
 }
+
+/* ----- Générateurs de questions calculées (paramètres tirés au hasard à chaque QCM) ----- */
+const TRIG=[['0','1','0'],['\\dfrac{\\pi}{6}','\\dfrac{\\sqrt3}{2}','\\dfrac12'],['\\dfrac{\\pi}{4}','\\dfrac{\\sqrt2}{2}','\\dfrac{\\sqrt2}{2}'],['\\dfrac{\\pi}{3}','\\dfrac12','\\dfrac{\\sqrt3}{2}'],['\\dfrac{\\pi}{2}','0','1'],['\\dfrac{2\\pi}{3}','-\\dfrac12','\\dfrac{\\sqrt3}{2}'],['\\dfrac{3\\pi}{4}','-\\dfrac{\\sqrt2}{2}','\\dfrac{\\sqrt2}{2}'],['\\dfrac{5\\pi}{6}','-\\dfrac{\\sqrt3}{2}','\\dfrac12'],['\\pi','-1','0']];
+const TRIGV=['0','\\dfrac12','\\dfrac{\\sqrt2}{2}','\\dfrac{\\sqrt3}{2}','1','-\\dfrac12','-\\dfrac{\\sqrt2}{2}','-\\dfrac{\\sqrt3}{2}','-1'];
+const TRIPLES=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]];
+const EN_IRR=[['bring','brought','brought'],['buy','bought','bought'],['catch','caught','caught'],['choose','chose','chosen'],['drive','drove','driven'],['fly','flew','flown'],['forget','forgot','forgotten'],['give','gave','given'],['grow','grew','grown'],['know','knew','known'],['rise','rose','risen'],['see','saw','seen'],['speak','spoke','spoken'],['take','took','taken'],['write','wrote','written'],['teach','taught','taught'],['think','thought','thought'],['sell','sold','sold'],['lose','lost','lost'],['feel','felt','felt'],['find','found','found'],['keep','kept','kept'],['begin','began','begun'],['break','broke','broken'],['steal','stole','stolen'],['wear','wore','worn'],['lead','led','led'],['fall','fell','fallen'],['eat','ate','eaten'],['swim','swam','swum']];
+const DE_IRR=[['gehen','ging','ist gegangen'],['kommen','kam','ist gekommen'],['fahren','fuhr','ist gefahren'],['bleiben','blieb','ist geblieben'],['schreiben','schrieb','hat geschrieben'],['finden','fand','hat gefunden'],['trinken','trank','hat getrunken'],['nehmen','nahm','hat genommen'],['sprechen','sprach','hat gesprochen'],['sehen','sah','hat gesehen'],['lesen','las','hat gelesen'],['geben','gab','hat gegeben'],['helfen','half','hat geholfen'],['fliegen','flog','ist geflogen'],['verlieren','verlor','hat verloren'],['wissen','wusste','hat gewusst'],['denken','dachte','hat gedacht'],['bringen','brachte','hat gebracht'],['werden','wurde','ist geworden'],['tragen','trug','hat getragen']];
+const ORGA=['méth','éth','prop','but','pent'];
+const enReg=b=>b.endsWith('e')?b+'d':b+'ed';
+const GEN={
+'maths-recurrence':[
+ ()=>{const n=ri(12,150);return G(`Que vaut ${M('1+2+3+\\dots+'+n)} ?`,M(n*(n+1)/2),[M(n*(n-1)/2),M(n*n),M(n*(n+1)),M(n*n/2)],`Formule de Gauss : ${M('\\dfrac{n(n+1)}{2}=\\dfrac{'+n+'\\times'+(n+1)+'}{2}='+n*(n+1)/2)}.`)},
+ ()=>{const q=ri(2,4),k=ri(3,6),S=(q**(k+1)-1)/(q-1);return G(`Que vaut ${M('1+'+q+'+'+q+'^2+\\dots+'+q+'^{'+k+'}')} ?`,M(S),[M((q**k-1)/(q-1)),M(q**(k+1)-1),M((q**(k+2)-1)/(q-1)),M(q**(k+1))],`Somme géométrique de ${k+1} termes : ${M('\\dfrac{'+q+'^{'+(k+1)+'}-1}{'+q+'-1}='+S)}.`)}],
+'maths-limites-suites':[
+ ()=>{const a=nzi(-6,6),b=ri(-9,9),c=nzi(1,7),d=ri(-9,9);if(a*d===b*c)return null;return G(`Quelle est la limite de ${M('u_n=\\dfrac{'+linT(a,b,'n')+'}{'+linT(c,d,'n')+'}')} quand ${M('n')} tend vers ${M('+\\infty')} ?`,M(fracT(a,c)),[M(fracT(c,a)),M('0'),M(a>0?'+\\infty':'-\\infty'),M(d?fracT(b,d):'1'),M(fracT(-a,c)),M(fracT(a+b,c+d||1))],`On factorise par ${M('n')} : la limite est le quotient des coefficients de ${M('n')}, soit ${M(fracT(a,c))}.`)},
+ ()=>{const [q,ans]=one([['0{,}5','0'],['-0{,}8','0'],['0{,}99','0'],['1{,}05','+\\infty'],['3','+\\infty'],['-2','\\text{pas de limite}'],['-1','\\text{pas de limite}'],['\\tfrac13','0'],['1{,}5','+\\infty']]);return G(`Quelle est la limite de ${M('\\left('+q+'\\right)^n')} quand ${M('n')} tend vers ${M('+\\infty')} ?`,M(ans),['0','+\\infty','1','\\text{pas de limite}'].filter(o=>o!==ans).map(M),`Suite géométrique : si ${M('-1\\lt q\\lt1')}, ${M('q^n\\to0')} ; si ${M('q\\gt1')}, ${M('q^n\\to+\\infty')} ; si ${M('q\\leq-1')}, pas de limite.`)},
+ ()=>{const a=nzi(1,5),b=nzi(1,9);return G(`Quelle est la limite de ${M('u_n='+polyT([[a,'n^2'],[-b,'n']]))} ?`,M('+\\infty'),[M('-\\infty'),M('0'),M(String(a))],`Forme ${M('\\infty-\\infty')} : on factorise, ${M('n^2\\left('+a+'-\\dfrac{'+b+'}{n}\\right)\\to+\\infty')}.`)}],
+'maths-limites-fonctions':[
+ ()=>{const a=nzi(-5,5),b=ri(-6,6),c=nzi(1,6),d=ri(-6,6);return G(`Quelle est la limite en ${M('+\\infty')} de ${M('f(x)=\\dfrac{'+polyT([[a,'x^2'],[b,'x']])+'}{'+polyT([[c,'x^2'],[d,'']])+'}')} ?`,M(fracT(a,c)),[M(fracT(c,a)),M('0'),M(a>0?'+\\infty':'-\\infty'),M(fracT(b||1,c))],`Termes de plus haut degré : ${M('\\dfrac{'+cT(a)+'x^2}{'+cT(c)+'x^2}='+fracT(a,c))}.`)},
+ ()=>{const [f,where,ans]=one([['\\dfrac{e^x}{x^3}','+\\infty','+\\infty'],['x^2e^{-x}','+\\infty','0'],['\\dfrac{\\ln x}{x}','+\\infty','0'],['x\\ln x','0^+','0'],['\\dfrac{x}{e^x}','+\\infty','0'],['xe^x','-\\infty','0'],['\\dfrac{e^x}{x}','+\\infty','+\\infty'],['\\dfrac{x^2}{\\ln x}','+\\infty','+\\infty']]);return G(`Quelle est la limite de ${M(f)} quand ${M('x\\to'+where)} ?`,M(ans),['0','+\\infty','-\\infty','1'].filter(o=>o!==ans).map(M),`Croissances comparées : l'exponentielle l'emporte sur les puissances, qui l'emportent sur le logarithme.`)},
+ ()=>{const a=nzi(-4,4);return G(`La droite d'équation ${M('x='+a)} est-elle asymptote à la courbe de ${M('f(x)=\\dfrac{1}{'+linT(1,-a)+'}')} ?`,'Oui, asymptote verticale',['Non, aucune asymptote','Oui, asymptote horizontale','Oui, asymptote oblique'],`Le dénominateur s'annule en ${M(String(a))} : ${M('\\lim\\limits_{x\\to'+a+'}|f(x)|=+\\infty')}, asymptote verticale.`)}],
+'maths-continuite':[
+ ()=>{const fa=nzi(-9,-1),fb=nzi(1,9),[cas,ans,exp]=one([['continue et strictement croissante','Exactement une solution','Corollaire du TVI : continuité + stricte monotonie + changement de signe.'],['continue (sans autre information)','Au moins une solution','TVI : la continuité garantit l\'existence, pas l\'unicité.']]);return G(`${M('f')} est ${cas} sur ${M('[0;5]')}, avec ${M('f(0)='+fa)} et ${M('f(5)='+fb)}. Combien de solutions a l'équation ${M('f(x)=0')} sur ${M('[0;5]')} ?`,ans,['Exactement une solution','Au moins une solution','Aucune solution','Exactement deux solutions'].filter(o=>o!==ans),exp)},
+ ()=>{const fa=nzi(1,9),fb=fa+ri(1,8);return G(`${M('f')} est continue et strictement croissante sur ${M('[1;4]')}, avec ${M('f(1)='+fa)} et ${M('f(4)='+fb)}. Combien de solutions a l'équation ${M('f(x)=0')} sur cet intervalle ?`,'Aucune solution',['Exactement une solution','Au moins une solution','Une infinité de solutions'],`${M('f')} est croissante donc ${M('f(x)\\geq f(1)='+fa+'\\gt0')} : ${M('f')} ne s'annule pas.`)}],
+'maths-derivation':[
+ ()=>{const a=nzi(-5,5),b=nzi(-7,7),n=ri(2,6),u=linT(a,b),p=e=>e===1?'':'^{'+e+'}';return G(`Quelle est la dérivée de ${M('f(x)=('+u+')^{'+n+'}')} ?`,M(cT(n*a)+'('+u+')'+p(n-1)),[M(cT(n)+'('+u+')'+p(n-1)),M(cT(a)+'('+u+')'+p(n-1)),M(cT(n*a)+'('+u+')'+p(n)),M(cT(n*a)+'x('+u+')'+p(n-1))],`${M("(u^n)'=n\\,u'\\,u^{n-1}")} avec ${M("u'="+a)}.`)},
+ ()=>{const a=nzi(-5,5),b=nzi(-6,6),u=linT(a,b);return G(`Quelle est la dérivée de ${M('f(x)=e^{'+u+'}')} ?`,M(cT(a)+'e^{'+u+'}'),[M('e^{'+u+'}'),M(cT(a)+'x\\,e^{'+u+'}'),M('('+u+')e^{'+linT(a,b-1)+'}'),M('\\dfrac{e^{'+u+'}}{'+a+'}')],`${M("(e^u)'=u'e^u")} avec ${M("u'="+a)}.`)},
+ ()=>{const a=nzi(1,6),b=nzi(-6,6),u=linT(a,b);return G(`Quelle est la dérivée de ${M('f(x)=\\ln('+u+')')} ?`,M('\\dfrac{'+a+'}{'+u+'}'),[M('\\dfrac{1}{'+u+'}'),M(cT(a)+'\\ln('+u+')'),M('\\dfrac{'+u+'}{'+a+'}'),M('\\dfrac{'+a+'}{x}')],`${M("(\\ln u)'=\\dfrac{u'}{u}")} avec ${M("u'="+a)}.`)},
+ ()=>{const a=nzi(-4,4);return G(`Équation de la tangente à la courbe de ${M('f(x)=x^2')} au point d'abscisse ${M(String(a))} ?`,M('y='+linT(2*a,-a*a)),[M('y='+linT(2*a,a*a)),M('y='+linT(a,-a*a)),M('y='+linT(2*a,0)),M('y='+linT(a*a,-2*a))],`${M("f'("+a+")="+2*a)}, ${M('f('+a+')='+a*a)}, donc ${M('y='+2*a+'(x-('+a+'))+'+a*a+'='+linT(2*a,-a*a))}.`)},
+ ()=>{const m=ri(1,4);return G(`On sait que ${M("f''(x)="+linT(1,-m))}. Sur quel intervalle ${M('f')} est-elle convexe ?`,M('['+m+';+\\infty['),[M(']-\\infty;'+m+']'),M('\\mathbb R'),M('[0;'+m+']')],`${M('f')} est convexe là où ${M("f''\\geq0")}, c'est-à-dire pour ${M('x\\geq'+m)}.`)}],
+'maths-exponentielle':[
+ ()=>{const p=nzi(-5,5),q=nzi(-5,5);return G(`Simplifier ${M('e^{'+linT(p,0)+'}\\times e^{'+linT(q,0)+'}')}.`,M('e^{'+linT(p+q,0)+'}'),[M('e^{'+linT(p*q,0)+'}'),M('e^{'+linT(p-q,0)+'}'),M(cT(p+q||2)+'e^{x}'),M('e^{'+linT(p+q+1,0)+'}'),M(cT(p*q)+'e^{x}')],`${M('e^a\\times e^b=e^{a+b}')}.`)},
+ ()=>{const a=nzi(-5,5),b=nzi(-9,9);return G(`Résoudre ${M('e^{'+linT(a,b)+'}=1')}.`,M('x='+fracT(-b,a)),[M('x='+fracT(b,a)),M('x='+fracT(a,-b)),M('x=0'),M('x='+(-b)),M('x='+fracT(-a,b)),M('x='+fracT(-b,2*a))],`${M('1=e^0')}, donc ${M(linT(a,b)+'=0')}, soit ${M('x='+fracT(-b,a))}.`)},
+ ()=>{const p=nzi(2,6),q=nzi(1,5);return G(`Simplifier ${M('\\dfrac{e^{'+p+'x}}{e^{'+q+'x}}')}.`,M('e^{'+linT(p-q,0)+'}'),[M('e^{'+linT(p+q,0)+'}'),M('e^{'+tn(p/q)+'x}'),M('\\dfrac{'+p+'}{'+q+'}e^{x}')],`${M('\\dfrac{e^a}{e^b}=e^{a-b}')}.`)}],
+'maths-logarithme':[
+ ()=>{const [b,k]=one([[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[5,2],[5,3],[10,2],[10,3]]),v=b**k;return G(`Exprimer ${M('\\ln('+tn(v,0)+')')} en fonction de ${M('\\ln '+b)}.`,M(k+'\\ln '+b),[M(tn(v/b,0)+'\\ln '+b),M((k+1)+'\\ln '+b),M(k+'+\\ln '+b),M('\\ln '+k+'\\times\\ln '+b)],`${M(tn(v,0)+'='+b+'^{'+k+'}')} donc ${M('\\ln('+tn(v,0)+')='+k+'\\ln '+b)}.`)},
+ ()=>{const q=one([.5,.8,.9,.7,.95]),eps=one([.1,.01,.001]);let n=0;while(q**n>=eps)n++;return G(`Quel est le plus petit entier ${M('n')} tel que ${M(tn(q)+'^n\\lt '+tn(eps,3))} ?`,M(n),[M(n-1),M(n+1),M(n+2),M(Math.round(eps*100))],`${M('n\\gt\\dfrac{\\ln '+tn(eps,3)+'}{\\ln '+tn(q)+'}\\approx'+tn(Math.log(eps)/Math.log(q),2))} (sens inversé car ${M('\\ln '+tn(q)+'\\lt0')}), donc ${M('n='+n)}.`)},
+ ()=>{const a=ri(2,9),b=ri(2,9);return G(`Simplifier ${M('\\ln '+a+'+\\ln '+b)}.`,M('\\ln '+a*b),[M('\\ln '+(a+b)),M('\\ln '+a+'\\times\\ln '+b),M('\\ln\\dfrac{'+a+'}{'+b+'}')],`${M('\\ln a+\\ln b=\\ln(ab)')}.`)},
+ ()=>{const a=nzi(1,5),b=nzi(-6,6);return G(`Résoudre ${M('\\ln('+linT(a,b)+')=0')}.`,M('x='+fracT(1-b,a)),[M('x='+fracT(-b,a)),M('x='+fracT(b+1,a)),M('x=0'),M('x=1'),M('x='+fracT(-1-b,a)),M('x='+fracT(1,a))],`${M('\\ln X=0\\iff X=1')} : ${M(linT(a,b)+'=1')}.`)}],
+'maths-trigonometrie':[
+ ()=>{const [t,c,s]=one(TRIG),isC=Math.random()<.5,ans=isC?c:s,flip=ans.startsWith('-')?ans.slice(1):'-'+ans;return G(`Que vaut ${M((isC?'\\cos':'\\sin')+'\\left('+t+'\\right)')} ?`,M(ans),[M(isC?s:c),ans!=='0'?M(flip):null,...shuffle(TRIGV).map(M)],`Lecture sur le cercle trigonométrique.`)},
+ ()=>{const a=nzi(-5,5),f=one(['sin','cos']);return G(`Quelle est la dérivée de ${M('f(x)=\\'+f+'('+linT(a,0)+')')} ?`,M(f==='sin'?cT(a)+'\\cos('+linT(a,0)+')':cT(-a)+'\\sin('+linT(a,0)+')'),[M(f==='sin'?'\\cos('+linT(a,0)+')':'\\sin('+linT(a,0)+')'),M(f==='sin'?cT(-a)+'\\cos('+linT(a,0)+')':cT(a)+'\\sin('+linT(a,0)+')'),M(f==='sin'?cT(a)+'\\sin('+linT(a,0)+')':cT(a)+'\\cos('+linT(a,0)+')'),M(f==='sin'?cT(-a)+'\\sin('+linT(a,0)+')':cT(-a)+'\\cos('+linT(a,0)+')'),M(f==='sin'?'-\\cos('+linT(a,0)+')':'-\\sin('+linT(a,0)+')')],`${M("\\sin'=\\cos")}, ${M("\\cos'=-\\sin")} et on multiplie par ${M(String(a))}.`)}],
+'maths-primitives-ed':[
+ ()=>{const a=3*nzi(-3,3),b=2*nzi(-4,4),c=nzi(-9,9);return G(`Quelle est une primitive de ${M('f(x)='+polyT([[a,'x^2'],[b,'x'],[c,'']]))} ?`,M(polyT([[a/3,'x^3'],[b/2,'x^2'],[c,'x']])),[M(polyT([[2*a,'x'],[b,'']])),M(polyT([[a,'x^3'],[b,'x^2'],[c,'x']])),M(polyT([[a/3,'x^3'],[b,'x^2'],[c,'x']]))],`On intègre terme à terme : ${M('x^n\\to\\dfrac{x^{n+1}}{n+1}')}.`)},
+ ()=>{const a=nzi(-4,4),b=nzi(-8,8),k=fracT(-b,a),s=v=>v.startsWith('-')?v:'+'+v;return G(`Quelles sont les solutions de ${M("y'="+linT(a,b,'y'))} ?`,M('y=Ce^{'+linT(a,0)+'}'+s(k)),[M('y=Ce^{'+linT(a,0)+'}'+s(fracT(b,a))),M('y=Ce^{'+linT(-a,0)+'}'+s(k)),M('y=Ce^{'+linT(b,0)+'}'+s(fracT(-a,b))),M('y=Ce^{'+linT(a,0)+'}'),M('y=Ce^{'+linT(-a,0)+'}'+s(fracT(b,a)))],`Solutions de ${M("y'=ay+b")} : ${M('Ce^{ax}-\\dfrac ba')} ; ici ${M('-\\dfrac ba='+k)}.`)},
+ ()=>{const a=nzi(-4,4),k=nzi(-6,6);return G(`Quelle est la solution de ${M("y'="+linT(a,0,'y'))} telle que ${M('y(0)='+k)} ?`,M('y='+cT(k)+'e^{'+linT(a,0)+'}'),[M('y='+cT(a)+'e^{'+linT(k,0)+'}'),M('y=e^{'+linT(a,0)+'}'+(k>0?'+':'')+k),M('y='+cT(k)+'e^{'+linT(-a,0)+'}'),M('y=e^{'+linT(a,0)+'}'),M('y='+cT(k)+'x\\,e^{'+linT(a,0)+'}')],`${M('y=Ce^{ax}')} et ${M('y(0)=C='+k)}.`)},
+ ()=>{const a=nzi(2,5)*(Math.random()<.5?-1:1),u=linT(a,ri(-5,5)||1);return G(`Quelle est une primitive de ${M('f(x)=e^{'+u+'}')} ?`,M(fracT(1,a)+'e^{'+u+'}'),[M(cT(a)+'e^{'+u+'}'),M('e^{'+u+'}'),M('\\dfrac{e^{'+u+'}}{'+u+'}'),M(cT(a)+'x\\,e^{'+u+'}')],`${M("u'e^u\\to e^u")} : on divise par ${M(String(a))}.`)}],
+'maths-integrales':[
+ ()=>{const a=nzi(-4,6),b=ri(-5,5),k=ri(1,4),v=a*k*k/2+b*k;return G(`Que vaut ${M('\\displaystyle\\int_0^{'+k+'}('+linT(a,b)+')\\,dx')} ?`,M(tn(v)),[M(tn(a*k*k+b*k)),M(tn(a*k/2+b)),M(tn(a*k*k/2)),M(tn(v+b+1))],`Primitive ${M('F(x)='+polyT([[a/2,'x^2'],[b,'x']]))}, donc ${M('F('+k+')-F(0)='+tn(v))}.`)},
+ ()=>{const k=ri(1,5);return G(`Que vaut ${M('\\displaystyle\\int_1^{e^{'+k+'}}\\dfrac{1}{x}\\,dx')} ?`,M(k),[M('e^{'+k+'}-1'),M(k+1),M('\\dfrac{1}{e^{'+k+'}}')],`${M('[\\ln x]_1^{e^{'+k+'}}='+k+'-0')}.`)},
+ ()=>{const a=nzi(1,6),k=ri(2,8);return G(`Quelle est la valeur moyenne de ${M('f(x)='+cT(a)+'x')} sur ${M('[0;'+k+']')} ?`,M(tn(a*k/2)),[M(tn(a*k*k/2)),M(tn(a*k)),M(tn(a/2))],`${M('\\mu=\\dfrac{1}{'+k+'}\\int_0^{'+k+'}'+cT(a)+'x\\,dx=\\dfrac{1}{'+k+'}\\times\\dfrac{'+a+'\\times'+k+'^2}{2}='+tn(a*k/2))}.`)}],
+'maths-denombrement':[
+ ()=>{const n=ri(6,15),k=ri(2,4),C=comb(n,k);return G(one([`Combien de groupes de ${k} élèves peut-on former dans une classe de ${n} élèves ?`,`Combien de mains de ${k} cartes peut-on former avec ${n} cartes différentes ?`]),M(tn(C,0)),[M(tn(arrg(n,k),0)),M(tn(n**k,0)),M(tn(n*k,0))],`Sans ordre ni répétition : ${M('\\dbinom{'+n+'}{'+k+'}='+tn(C,0))}.`)},
+ ()=>{const n=ri(6,20);return G(`Combien de podiums (1er, 2e, 3e) sont possibles dans une course de ${n} coureurs ?`,M(tn(arrg(n,3),0)),[M(tn(comb(n,3),0)),M(tn(n**3,0)),M(tn(3*n,0))],`L'ordre compte, sans répétition : ${M('A_{'+n+'}^3='+n+'\\times'+(n-1)+'\\times'+(n-2)+'='+tn(arrg(n,3),0))}.`)},
+ ()=>{const k=ri(3,6);return G(`Combien de codes de ${k} chiffres (de 0 à 9, répétitions autorisées) existe-t-il ?`,M(tn(10**k,0)),[M(tn(arrg(10,k),0)),M(tn(comb(10,k),0)),M(tn(9**k,0))],`Ordre et répétitions : ${M('10^{'+k+'}')}.`)},
+ ()=>{const n=ri(4,8);return G(`Combien d'anagrammes possède un mot de ${n} lettres toutes différentes ?`,M(tn(fact(n),0)),[M(tn(n**n,0)),M(tn(n*(n-1),0)),M(tn(fact(n-1),0))],`Permutations : ${M(n+'!='+tn(fact(n),0))}.`)}],
+'maths-binomiale':[
+ ()=>{const n=one([10,20,25,40,50,100]),p=one([.1,.2,.25,.3,.4,.5]);return G(`${M('X\\sim\\mathcal B('+n+';'+tn(p)+')')}. Que vaut ${M('E(X)')} ?`,M(tn(n*p)),[M(tn(n*p*(1-p))),M(tn(n*(1-p))),M(tn(Math.sqrt(n*p*(1-p))))],`${M('E(X)=np='+n+'\\times'+tn(p)+'='+tn(n*p))}.`)},
+ ()=>{const n=one([10,20,25,40,50,100]),p=one([.1,.2,.25,.4,.5]);return G(`${M('X\\sim\\mathcal B('+n+';'+tn(p)+')')}. Que vaut ${M('V(X)')} ?`,M(tn(n*p*(1-p))),[M(tn(n*p)),M(tn(Math.sqrt(n*p*(1-p)))),M(tn(n*p*p))],`${M('V(X)=np(1-p)='+tn(n*p*(1-p)))}.`)},
+ ()=>{const a=one([.2,.3,.4,.6]),b=one([.1,.2,.5,.7]),c=one([.05,.3,.4,.6]);return G(`${M('P(A)='+tn(a))}, ${M('P_A(B)='+tn(b))}, ${M('P_{\\bar A}(B)='+tn(c))}. Que vaut ${M('P(B)')} ?`,M(tn(a*b+(1-a)*c,4)),[M(tn(a*b+c,4)),M(tn(b+c,4)),M(tn(a*b,4))],`Probabilités totales : ${M(tn(a)+'\\times'+tn(b)+'+'+tn(1-a)+'\\times'+tn(c)+'='+tn(a*b+(1-a)*c,4))}.`)},
+ ()=>{const n=ri(3,10),p=one(['0{,}1','0{,}2','\\tfrac16','0{,}05']);return G(`${M('X\\sim\\mathcal B('+n+';'+p+')')}. Que vaut ${M('P(X\\geq1)')} ?`,M('1-(1-'+p+')^{'+n+'}'),[M('(1-'+p+')^{'+n+'}'),M('1-'+p+'^{'+n+'}'),M(n+'\\times'+p)],`Contraire de « aucun succès » : ${M('1-P(X=0)')}.`)}],
+'maths-va-concentration':[
+ ()=>{const E=nzi(-5,9),a=nzi(-4,5),b=nzi(-6,6);return G(`${M('E(X)='+E)}. Que vaut ${M('E('+linT(a,b,'X')+')')} ?`,M(a*E+b),[M(a*E),M(E+b),M(a*(E+b))],`${M('E(aX+b)=aE(X)+b')}.`)},
+ ()=>{const V=ri(2,9),a=nzi(-4,4),b=nzi(-6,6);return G(`${M('V(X)='+V)}. Que vaut ${M('V('+linT(a,b,'X')+')')} ?`,M(a*a*V),[M(a*V),M(a*a*V+b),M(a*V+b)],`${M('V(aX+b)=a^2V(X)')} : la constante ne change pas la dispersion.`)},
+ ()=>{const V=ri(2,30),n=one([10,25,50,100]);return G(`Échantillon de taille ${M(n)}, ${M('V(X)='+V)}. Que vaut ${M('V(M_n)')} ?`,M(tn(V/n,3)),[M(tn(V*n,0)),M(tn(V,0)),M(tn(Math.sqrt(V/n),3))],`${M('V(M_n)=\\dfrac{V(X)}{n}')}.`)},
+ ()=>{const V=ri(1,9),d=ri(2,5);return G(`${M('V(X)='+V)}. Majorant de ${M('P(|X-E(X)|\\geq'+d+')')} donné par Bienaymé-Tchebychev ?`,M(tn(V/(d*d),3)),[M(tn(V/d,3)),M(tn(d*d/V,3)),M(tn(V*d,3))],`${M('\\dfrac{V(X)}{\\delta^2}=\\dfrac{'+V+'}{'+d*d+'}')}.`)}],
+'maths-vecteurs-espace':[
+ ()=>{const A=[ri(-5,5),ri(-5,5),ri(-5,5)],B=[ri(-5,5),ri(-5,5),ri(-5,5)],v=f=>'('+f.join(';')+')';return G(`${M('A'+v(A))} et ${M('B'+v(B))}. Coordonnées de ${M('\\overrightarrow{AB}')} ?`,M(v(B.map((x,i)=>x-A[i]))),[M(v(A.map((x,i)=>x-B[i]))),M(v(A.map((x,i)=>x+B[i]))),M(v(A.map((x,i)=>tn((x+B[i])/2))))],`${M('\\overrightarrow{AB}=B-A')}, coordonnée par coordonnée.`)},
+ ()=>{const A=[ri(-5,5),ri(-5,5),ri(-5,5)],u=[nzi(-4,4),nzi(-4,4),nzi(-4,4)],t=nzi(-3,3),v=f=>'('+f.join(';')+')';return G(`Droite ${M('x='+linT(u[0],A[0],'t')+',\\ y='+linT(u[1],A[1],'t')+',\\ z='+linT(u[2],A[2],'t'))}. Quel point obtient-on pour ${M('t='+t)} ?`,M(v(A.map((x,i)=>x+t*u[i]))),[M(v(A.map((x,i)=>x-t*u[i]))),M(v(u.map((x,i)=>x+t*A[i]))),M(v(A.map((x,i)=>t*u[i]))),M(v(A.map((x,i)=>x+(t+1)*u[i]))),M(v(A.map((x,i)=>x+t)))],`On remplace ${M('t')} par ${M(String(t))} dans chaque équation.`)}],
+'maths-produit-scalaire-espace':[
+ ()=>{const u=[ri(-5,5),ri(-5,5),ri(-5,5)],w=[ri(-5,5),ri(-5,5),ri(-5,5)],v=f=>'('+f.join(';')+')',s=u[0]*w[0]+u[1]*w[1]+u[2]*w[2];return G(`Calculer ${M('\\vec u'+v(u)+'\\cdot\\vec v'+v(w))}.`,M(s),[M(s+2*u[0]*w[0]||s+1),M(u[0]+w[0]+u[1]+w[1]+u[2]+w[2]),M(-s||s+3)],`${M("xx'+yy'+zz'="+s)}.`)},
+ ()=>{const [a,b,c]=shuffle(one([[1,2,2],[2,3,6],[1,4,8],[2,6,9],[4,4,7]])).map(x=>x*(Math.random()<.5?-1:1)),n=Math.sqrt(a*a+b*b+c*c);return G(`Norme de ${M('\\vec u('+a+';'+b+';'+c+')')} ?`,M(n),[M(n*n),M(Math.abs(a)+Math.abs(b)+Math.abs(c)),M('\\sqrt{'+(Math.abs(a)+Math.abs(b)+Math.abs(c))+'}')],`${M('\\sqrt{'+a*a+'+'+b*b+'+'+c*c+'}=\\sqrt{'+n*n+'}='+n)}.`)},
+ ()=>{const n=[nzi(-4,4),nzi(-4,4),nzi(-4,4)],A=[ri(-3,3),ri(-3,3),ri(-3,3)],d=-(n[0]*A[0]+n[1]*A[1]+n[2]*A[2]),eq=k=>polyT([[n[0],'x'],[n[1],'y'],[n[2],'z'],[k,'']])+'=0';return G(`Équation du plan passant par ${M('A('+A.join(';')+')')} de vecteur normal ${M('\\vec n('+n.join(';')+')')} ?`,M(eq(d)),[M(eq(-d||1)),M(polyT([[A[0],'x'],[A[1],'y'],[A[2],'z'],[d||2,'']])+'=0'),M(eq(d+n[0])),M(eq(d-n[1])),M(eq(d+2))],`${M('ax+by+cz+d=0')} et ${M('A')} vérifie l'équation : ${M('d='+d)}.`)}],
+'maths-python':[
+ ()=>{const n=ri(3,12);return G(`Combien de tours fait la boucle <code>for k in range(${n})</code> ?`,String(n),[String(n-1),String(n+1),String(n+2)],`<code>range(${n})</code> va de 0 à ${n-1} : ${n} valeurs.`)},
+ ()=>{const a=ri(2,5),n=ri(3,7);return G(`Après <code>L = [${a}*k for k in range(${n})]</code>, que vaut le dernier élément <code>L[-1]</code> ?`,String(a*(n-1)),[String(a*n),String(n-1),String(a*(n+1))],`k va de 0 à ${n-1}, donc le dernier élément vaut ${a}×${n-1}.`)},
+ ()=>{const [e,r,w]=one([['7 // 2','3',['3.5','4','1']],['7 % 2','1',['3','3.5','0']],['2**5','32',['10','25','7']],['10 / 4','2.5',['2','3','2.4']],['17 % 5','2',['3','3.4','12']]]);return G(`Que vaut l'expression Python <code>${e}</code> ?`,r,w,`<code>//</code> : quotient entier ; <code>%</code> : reste ; <code>**</code> : puissance ; <code>/</code> : division décimale.`)}],
+'expertes-complexes-algebrique':[
+ ()=>{const a=nzi(-5,5),b=nzi(-5,5),c=nzi(-5,5),d=nzi(-5,5),re=a*c-b*d,im=a*d+b*c;return G(`Calculer ${M('('+cx(a,b)+')('+cx(c,d)+')')}.`,M(cx(re,im)),[M(cx(a*c+b*d,im)),M(cx(re,a*d-b*c)),M(cx(a*c,b*d))],`On développe avec ${M('i^2=-1')} : partie réelle ${M(re)}, partie imaginaire ${M(im)}.`)},
+ ()=>{const n=ri(10,2030),r=['1','i','-1','-i'][n%4];return G(`Que vaut ${M('i^{'+n+'}')} ?`,M(r),['1','i','-1','-i'].filter(x=>x!==r).map(M),`${M(n+'='+4*Math.floor(n/4)+'+'+n%4)} et ${M('i^4=1')}.`)},
+ ()=>{const a=nzi(-5,5),b=nzi(-5,5);return G(`Quel est le conjugué de ${M('z='+cx(a,b))} ?`,M(cx(a,-b)),[M(cx(-a,b)),M(cx(-a,-b)),M(cx(b,a)),M(cx(b,-a)),M(cx(-b,a))],`${M('\\overline{a+ib}=a-ib')}.`)},
+ ()=>{const a=nzi(-4,4),b=nzi(-4,4),N=a*a+b*b;return G(`Forme algébrique de ${M('\\dfrac{1}{'+cx(a,b)+'}')} ?`,M('\\dfrac{'+cx(a,-b)+'}{'+N+'}'),[M('\\dfrac{'+cx(a,b)+'}{'+N+'}'),M('\\dfrac{'+cx(a,-b)+'}{'+(a+b||7)+'}'),M('\\dfrac{'+cx(-a,b)+'}{'+N+'}')],`On multiplie par le conjugué : ${M('\\dfrac{'+cx(a,-b)+'}{'+a*a+'+'+b*b+'}')}.`)}],
+'expertes-complexes-trigo':[
+ ()=>{const [p,q,r]=one(TRIPLES),a=p*(Math.random()<.5?-1:1),b=q*(Math.random()<.5?-1:1);return G(`Module de ${M('z='+cx(a,b))} ?`,M(r),[M(p+q),M(r*r),M('\\sqrt{'+(p+q)+'}')],`${M('|z|=\\sqrt{'+a*a+'+'+b*b+'}='+r)}.`)},
+ ()=>{const r1=ri(2,5),r2=ri(2,5),k1=one([1,2,3,4,6]),k2=one([1,2,3,4,6]);if(k1===k2)return null;const E=(r,k)=>r+(k===0?'':k<0?'e^{-i'+piT(-k,12)+'}':'e^{i'+piT(k,12)+'}');return G(`Calculer ${M(E(r1,k1)+'\\times '+E(r2,k2))}.`,M(E(r1*r2,k1+k2)),[M(E(r1+r2,k1+k2)),M(E(r1*r2,k1-k2)),M(E(r1*r2,k1)),M(E(r1+r2,k1-k2)),M(E(r1*r2,k2))],`On multiplie les modules et on additionne les arguments.`)},
+ ()=>{const [z,arg]=one([['1+i','\\dfrac{\\pi}{4}'],['i','\\dfrac{\\pi}{2}'],['-1','\\pi'],['-i','-\\dfrac{\\pi}{2}'],['1-i','-\\dfrac{\\pi}{4}'],['\\sqrt3+i','\\dfrac{\\pi}{6}'],['1+i\\sqrt3','\\dfrac{\\pi}{3}'],['-1+i','\\dfrac{3\\pi}{4}']]);return G(`Un argument de ${M('z='+z)} ?`,M(arg),['\\dfrac{\\pi}{4}','\\dfrac{\\pi}{2}','\\pi','-\\dfrac{\\pi}{2}','\\dfrac{\\pi}{6}','\\dfrac{\\pi}{3}','\\dfrac{3\\pi}{4}','-\\dfrac{\\pi}{4}'].filter(x=>x!==arg).sort(()=>Math.random()-.5).map(M),`Place le point d'affixe ${M('z')} dans le plan.`)}],
+'expertes-complexes-equations':[
+ ()=>{const m=nzi(-4,4),n=ri(1,4);return G(`Solutions de ${M('z^2'+(m?(-2*m>0?'+':'')+(-2*m)+'z':'')+'+'+(m*m+n*n)+'=0')} ?`,M(cx(m,n)+'\\text{ et }'+cx(m,-n)),[M(cx(-m,n)+'\\text{ et }'+cx(-m,-n)),M(cx(n,m)+'\\text{ et }'+cx(n,-m)),M(cx(m,n*n)+'\\text{ et }'+cx(m,-n*n)),M(cx(m,n+1)+'\\text{ et }'+cx(m,-n-1)),M(cx(2*m,n)+'\\text{ et }'+cx(2*m,-n))],`${M('\\Delta='+(4*m*m-4*(m*m+n*n))+'\\lt0')} : racines conjuguées ${M('\\dfrac{-b\\pm i\\sqrt{-\\Delta}}{2a}')}.`)},
+ ()=>{const n=ri(3,9);return G(`Combien de solutions l'équation ${M('z^{'+n+'}=1')} a-t-elle dans ${M('\\mathbb C')} ?`,M(n),[M(1),M(n-1),M(2*n)],`Les ${n} racines ${n}-ièmes de l'unité ${M('e^{2ik\\pi/'+n+'}')}.`)}],
+'expertes-complexes-geometrie':[
+ ()=>{const [p,q,r]=one(TRIPLES),xa=ri(-4,4),ya=ri(-4,4);return G(`${M('z_A='+cx(xa,ya))}, ${M('z_B='+cx(xa+p,ya+q))}. Distance ${M('AB')} ?`,M(r),[M(p+q),M(r*r),M('\\sqrt{'+(p+q)+'}')],`${M('AB=|z_B-z_A|=|'+cx(p,q)+'|='+r)}.`)},
+ ()=>{const a=ri(-5,5),b=ri(-5,5),c=ri(-5,5),d=ri(-5,5);return G(`Affixe du milieu de ${M('[AB]')} avec ${M('z_A='+cx(a,b))} et ${M('z_B='+cx(c,d))} ?`,M(cxD((a+c)/2,(b+d)/2)),[M(cxD(a+c,b+d)),M(cxD((c-a)/2,(d-b)/2)),M(cxD((a+d)/2,(b+c)/2)),M(cxD(a+c,(b+d)/2)),M(cxD((a+c)/2+1,(b+d)/2))],`${M('\\dfrac{z_A+z_B}{2}')}.`)}],
+'expertes-divisibilite':[
+ ()=>{const b=ri(3,12),a=ri(-80,200),r=((a%b)+b)%b;return G(`Reste de la division euclidienne de ${M(a)} par ${M(b)} ?`,M(r),[M(Math.abs(a%b)),M(b-r),M(Math.floor(a/b)),M(r+1)],`${M(a+'='+b+'\\times('+Math.floor(a/b)+')+'+r)} avec ${M('0\\leq'+r+'\\lt'+b)}.`)},
+ ()=>{const m=one([5,7,11,13]),b=ri(2,6),e=ri(20,2030),r=modpow(b,e,m);return G(`Reste de ${M(b+'^{'+e+'}')} dans la division par ${M(m)} ?`,M(r),[...shuffle([...Array(m).keys()].filter(x=>x!==r)).slice(0,3).map(M)],`Cherche la plus petite puissance de ${b} congrue à 1 modulo ${m}, puis divise l'exposant.`)}],
+'expertes-pgcd-bezout':[
+ ()=>{let x,y;do{x=ri(2,12);y=ri(2,12)}while(gcd(x,y)!==1||x===y);const g=ri(2,9),a=g*x,b=g*y;return G(`Que vaut ${M('\\text{PGCD}('+a+';'+b+')')} ?`,M(g),[M(2*g),M(Math.abs(a-b)),M(g*Math.min(x,y)),M(1)],`${M(a+'='+g+'\\times'+x)}, ${M(b+'='+g+'\\times'+y)} et ${M(x)}, ${M(y)} sont premiers entre eux.`)},
+ ()=>{const a=ri(2,15),b=ri(2,15),c=ri(1,40),g=gcd(a,b),ok=c%g===0;return G(`L'équation ${M(a+'x+'+b+'y='+c)} a-t-elle des solutions entières ?`,ok?`Oui, car PGCD(${a} ; ${b}) = ${g} divise ${c}`:`Non, car PGCD(${a} ; ${b}) = ${g} ne divise pas ${c}`,[ok?`Non, car PGCD(${a} ; ${b}) = ${g} ne divise pas ${c}`:`Oui, car PGCD(${a} ; ${b}) = ${g} divise ${c}`,'Oui, toujours','Non, jamais'],`Solutions entières si et seulement si le PGCD divise le second membre.`)}],
+'expertes-premiers-fermat':[
+ ()=>{const p=one([5,7,11,13,17,19]);let a;do{a=ri(2,30)}while(a%p===0);return G(`${M(p)} est premier. Reste de ${M(a+'^{'+(p-1)+'}')} modulo ${M(p)} ?`,M(1),[M(0),M(a%p===1?p-1:a%p),M(p-1===1?2:p-1)],`Petit théorème de Fermat : ${M('a^{p-1}\\equiv1\\ ['+p+']')} si ${M(p)} ne divise pas ${M(a)}.`)},
+ ()=>{const x=ri(1,4),y=ri(1,3),z=ri(0,2),N=2**x*3**y*5**z;return G(`Combien de diviseurs positifs a ${M(tn(N,0)+'=2^{'+x+'}\\times3^{'+y+'}'+(z?'\\times5^{'+z+'}':''))} ?`,M((x+1)*(y+1)*(z+1)),[M(x*y*(z||1)),M(x+y+z+1),M((x+1)+(y+1)+(z+1))],`${M('('+(x+1)+')('+(y+1)+')'+(z?'('+(z+1)+')':''))}.`)}],
+'expertes-matrices':[
+ ()=>{const [a,b,c,d,x,y]=[ri(-4,5),ri(-4,5),ri(-4,5),ri(-4,5),ri(-4,5),ri(-4,5)],V=(p,q)=>'\\begin{pmatrix}'+p+'\\\\'+q+'\\end{pmatrix}';return G(`Calculer ${M('\\begin{pmatrix}'+a+'&'+b+'\\\\'+c+'&'+d+'\\end{pmatrix}'+V(x,y))}.`,M(V(a*x+b*y,c*x+d*y)),[M(V(a*x+c*y,b*x+d*y)),M(V(a*x+b*x,c*y+d*y)),M(V(c*x+d*y,a*x+b*y)),M(V(a*x-b*y,c*x-d*y)),M(V(a*x+b*y+1,c*x+d*y-1))],`Ligne × colonne : ${M(a+'\\times'+x+'+'+b+'\\times'+y)} puis ${M(c+'\\times'+x+'+'+d+'\\times'+y)}.`)},
+ ()=>{const [a,b,c,d]=[ri(-5,6),ri(-5,6),ri(-5,6),ri(-5,6)];return G(`Que vaut ${M('ad-bc')} pour ${M('A=\\begin{pmatrix}'+a+'&'+b+'\\\\'+c+'&'+d+'\\end{pmatrix}')} ?`,M(a*d-b*c),[M(a*d+b*c),M(a*b-c*d),M(a*c-b*d)],`${M(a+'\\times'+d+'-'+b+'\\times'+c+'='+(a*d-b*c))}. ${a*d-b*c?'Non nul : A est inversible.':'Nul : A n\'est pas inversible.'}`)}],
+'expertes-graphes-markov':[
+ ()=>{const p=one([.1,.2,.3,.4]),q=one([.1,.2,.3,.5]);const s=q/(p+q);return G(`Matrice de transition ${M('\\begin{pmatrix}'+tn(1-p)+'&'+tn(p)+'\\\\'+tn(q)+'&'+tn(1-q)+'\\end{pmatrix}')}. État stable ${M('(x\\ \\ 1-x)')} : que vaut ${M('x')} ?`,M(fracT(Math.round(q*10),Math.round((p+q)*10))),[M(fracT(Math.round(p*10),Math.round((p+q)*10))),M(tn(1-p)),M(fracT(1,2)),M(tn(q)),M(fracT(1,3)),M(fracT(2,3))],`${M('x='+tn(1-p)+'x+'+tn(q)+'(1-x)')} donne ${M('x=\\dfrac{q}{p+q}')}.`)},
+ ()=>{const p=one([.1,.2,.3,.4]),q=one([.2,.4,.5,.6]);return G(`${M('\\pi_0=(1\\ \\ 0)')} et ${M('P=\\begin{pmatrix}'+tn(1-p)+'&'+tn(p)+'\\\\'+tn(q)+'&'+tn(1-q)+'\\end{pmatrix}')}. Que vaut ${M('\\pi_1')} ?`,M('('+tn(1-p)+'\\ \\ '+tn(p)+')'),[M('('+tn(q)+'\\ \\ '+tn(1-q)+')'),M('('+tn(1-p)+'\\ \\ '+tn(q)+')'),M('('+tn(p)+'\\ \\ '+tn(1-p)+')'),M('('+tn(1-q)+'\\ \\ '+tn(q)+')'),M('('+tn(1-p)+'\\ \\ '+tn(1-q)+')')],`${M('\\pi_1=\\pi_0P')} : première ligne de ${M('P')}.`)}],
+'pc-acide-base':[
+ ()=>{const k=ri(1,12),m=one([1,2,5]),ph=k-Math.log10(m);return G(`Quel est le pH d'une solution où ${M('[\\text{H}_3\\text{O}^+]='+(m===1?'':m+'\\times')+'10^{-'+k+'}\\ \\text{mol·L}^{-1}')} ?`,M(tn(ph,1)),[M(tn(k+Math.log10(m),1)),M(tn(14-ph,1)),M(tn(m===1?k-1:k,1))],`${M('\\text{pH}=-\\log[\\text{H}_3\\text{O}^+]='+tn(ph,1))}.`)},
+ ()=>{const pka=one([3.8,4.2,4.8,6.4,9.2,10.6]),ph=Math.round((pka+one([-2.5,-1.5,-1,1,1.5,2.5]))*10)/10,ans=ph<pka?'La forme acide AH':'La forme basique A⁻';return G(`Couple de ${M('pK_A='+tn(pka,1))}. Quelle espèce prédomine à pH = ${M(tn(ph,1))} ?`,ans,['La forme acide AH','La forme basique A⁻','Les deux formes en quantités égales','Aucune des deux formes'].filter(x=>x!==ans),`${ph<pka?'pH < pKa : l\'acide prédomine.':'pH > pKa : la base prédomine.'}`)},
+ ()=>{const d=one([-2,-1,1,2]),r=10**d;return G(`Si ${M('\\text{pH}=pK_A'+(d>0?'+':'')+d)}, que vaut ${M('\\dfrac{[\\text{A}^-]}{[\\text{AH}]}')} ?`,M(tn(r,2)),[M(tn(10**-d,2)),M(tn(d,0)),M(tn(Math.abs(d)*10,0))],`${M('\\text{pH}=pK_A+\\log\\dfrac{[\\text{A}^-]}{[\\text{AH}]}')} donc le rapport vaut ${M('10^{'+d+'}')}.`)}],
+'pc-analyse-physique':[
+ ()=>{const k=one([150,250,1200,2300,4500]),c=one([2e-4,4e-4,5e-4,1e-3,2e-4]),A=k*c;return G(`On a ${M('A=k\\,c')} avec ${M('k='+tn(k,0)+'\\ \\text{L·mol}^{-1}')} et une absorbance ${M('A='+tn(A,3))}. Quelle est la concentration ?`,M(tn(c*1e4,1)+'\\times10^{-4}\\ \\text{mol·L}^{-1}'),[M(tn(A*k,1)+'\\ \\text{mol·L}^{-1}'),M(tn(k/A,0)+'\\ \\text{mol·L}^{-1}'),M(tn(c*1e5,1)+'\\times10^{-4}\\ \\text{mol·L}^{-1}')],`${M('c=\\dfrac{A}{k}')}.`)},
+ ()=>{const c=one([.01,.02,.05,.1,.2]);return G(`Convertir ${M(tn(c)+'\\ \\text{mol·L}^{-1}')} en mol·m⁻³.`,M(tn(c*1000,0)+'\\ \\text{mol·m}^{-3}'),[M(tn(c/1000,6)+'\\ \\text{mol·m}^{-3}'),M(tn(c*100,1)+'\\ \\text{mol·m}^{-3}'),M(tn(c,2)+'\\ \\text{mol·m}^{-3}')],`${M('1\\ \\text{m}^3=1000\\ \\text{L}')} : on multiplie par 1000.`)}],
+'pc-titrage':[
+ ()=>{const cb=one([.05,.1,.2]),ve=one([8,10,12.5,14,16,18,20]),va=one([10,20,25]),ca=cb*ve/va;return G(`Titrage A + B (1 : 1) : ${M('V_A='+tn(va,1)+'\\ \\text{mL}')}, ${M('c_B='+tn(cb,3)+'\\ \\text{mol·L}^{-1}')}, ${M('V_E='+tn(ve,1)+'\\ \\text{mL}')}. Concentration ${M('c_A')} ?`,M(tn(ca,4)+'\\ \\text{mol·L}^{-1}'),[M(tn(cb*va/ve,4)+'\\ \\text{mol·L}^{-1}'),M(tn(ca*10,4)+'\\ \\text{mol·L}^{-1}'),M(tn(cb*ve,3)+'\\ \\text{mol·L}^{-1}')],`À l'équivalence ${M('c_AV_A=c_BV_E')}.`)},
+ ()=>{const ve=one([10,12,14,16,20]);return G(`Titrage d'un acide faible par une base forte avec ${M('V_E='+ve+'\\ \\text{mL}')}. Pour quel volume a-t-on ${M('\\text{pH}=pK_A')} ?`,M(tn(ve/2,1)+'\\ \\text{mL}'),[M(ve+'\\ \\text{mL}'),M(2*ve+'\\ \\text{mL}'),M('0\\ \\text{mL}')],`À la demi-équivalence, ${M('[\\text{AH}]=[\\text{A}^-]')}.`)}],
+'pc-cinetique':[
+ ()=>{const k=one([.005,.01,.02,.035,.05,.1]);return G(`Réaction d'ordre 1 avec ${M('k='+tn(k,3)+'\\ \\text{s}^{-1}')}. Temps de demi-réaction ?`,M(tn(Math.LN2/k,0)+'\\ \\text{s}'),[M(tn(k/Math.LN2,4)+'\\ \\text{s}'),M(tn(1/k,0)+'\\ \\text{s}'),M(tn(Math.LN2*k,4)+'\\ \\text{s}')],`${M('t_{1/2}=\\dfrac{\\ln2}{k}')}.`)},
+ ()=>{const n=ri(1,5),c0=one([2,4,8,16]);return G(`Ordre 1, ${M('[\\text{A}]_0='+c0+'\\ \\text{mmol·L}^{-1}')}. Concentration après ${n} temps de demi-réaction ?`,M(tn(c0/2**n,3)+'\\ \\text{mmol·L}^{-1}'),[M(tn(c0/(2*n),3)+'\\ \\text{mmol·L}^{-1}'),M(tn(c0/2**(n-1),3)+'\\ \\text{mmol·L}^{-1}'),M(tn(Math.max(c0-n,0.5),2)+'\\ \\text{mmol·L}^{-1}')],`Divisée par 2 à chaque ${M('t_{1/2}')} : ${M('\\dfrac{'+c0+'}{2^{'+n+'}}')}.`)}],
+'pc-radioactivite':[
+ ()=>{const A0=one([800,1600,4000,6400]),n=ri(1,4),th=one([2,5,8,30]);return G(`Activité initiale ${M(A0+'\\ \\text{Bq}')}, demi-vie ${M(th)} jours. Activité au bout de ${M(n*th)} jours ?`,M(tn(A0/2**n,1)+'\\ \\text{Bq}'),[M(tn(A0/(2*n),1)+'\\ \\text{Bq}'),M(tn(A0/2**(n+1),1)+'\\ \\text{Bq}'),M(tn(A0-n*100,0)+'\\ \\text{Bq}')],`${M(n*th)} jours = ${n} demi-vie(s) : ${M('\\dfrac{A_0}{2^{'+n+'}}')}.`)},
+ ()=>{const A=ri(200,240),Z=ri(84,94),t=one(['α','β⁻','β⁺']),r=t==='α'?[A-4,Z-2]:t==='β⁻'?[A,Z+1]:[A,Z-1],f=([a,z])=>`A = ${a}, Z = ${z}`;return G(`Un noyau (A = ${A}, Z = ${Z}) subit une désintégration ${t}. Noyau fils ?`,f(r),[f([A-4,Z]),f([A,Z+(t==='β⁻'?-1:1)]),f([A-2,Z-4]),f([A-4,Z-2])],`Conservation du nombre de nucléons A et du nombre de charge Z.`)},
+ ()=>{const th=one([5730,8,30,1600]),u=th===8?'jours':'ans';return G(`Demi-vie ${M(th)} ${u}. Quelle fraction des noyaux reste-t-il après ${M(3*th)} ${u} ?`,M('\\dfrac18'),[M('\\dfrac13'),M('\\dfrac16'),M('\\dfrac14')],`3 demi-vies : ${M('\\dfrac{1}{2^3}')}.`)}],
+'pc-evolution-spontanee':[
+ ()=>{const q=ri(-6,6),k=ri(-6,6);const ans=q<k?'Dans le sens direct':q>k?'Dans le sens inverse':'Il n\'évolue pas (équilibre)';return G(`${M('Q_{r,i}=10^{'+q+'}')} et ${M('K=10^{'+k+'}')}. Comment évolue le système ?`,ans,['Dans le sens direct','Dans le sens inverse','Il n\'évolue pas (équilibre)','On ne peut pas savoir'].filter(x=>x!==ans),`Si ${M('Q_r\\lt K')} : sens direct ; si ${M('Q_r\\gt K')} : sens inverse.`)},
+ ()=>{const I=one([.1,.2,.5]),h=one([1,2,3,5]);return G(`Une pile débite ${M(tn(I)+'\\ \\text{A}')} pendant ${M(h+'\\ \\text{h}')}. Charge fournie ?`,M(tn(I*h*3600,0)+'\\ \\text{C}'),[M(tn(I*h,2)+'\\ \\text{C}'),M(tn(I*h*60,0)+'\\ \\text{C}'),M(tn(I*3600/h,0)+'\\ \\text{C}')],`${M('Q=I\\Delta t')} avec ${M('\\Delta t')} en secondes.`)}],
+'pc-electrolyse':[
+ ()=>{const I=one([.5,1,2]),mn=one([10,20,30,60]),n=I*mn*60/96500;return G(`Électrolyse : ${M(tn(I)+'\\ \\text{A}')} pendant ${mn} min. Quantité d'électrons échangés ?`,M(tn(n*1000,1)+'\\times10^{-3}\\ \\text{mol}'),[M(tn(I*mn/96500*1e5,1)+'\\times10^{-5}\\ \\text{mol}'),M(tn(n*1000*2,1)+'\\times10^{-3}\\ \\text{mol}'),M(tn(I*mn*60,0)+'\\ \\text{mol}')],`${M('n=\\dfrac{I\\Delta t}{F}')} avec ${M('F=96\\,500\\ \\text{C·mol}^{-1}')}.`)}],
+'pc-chimie-organique':[
+ ()=>{const n=ri(1,5),fams=['alcane','alcool','aldéhyde','acide'],fam=one(fams),sub=s=>s.replace(/([A-Z])(\d)/g,'$1<sub>$2</sub>');
+   const formula=(n,f)=>{if(n===1)return{alcane:'CH4',alcool:'CH3–OH',aldéhyde:'H–CHO',acide:'H–COOH'}[f];return 'CH3–'+'CH2–'.repeat(n-2)+{alcane:'CH3',alcool:'CH2–OH',aldéhyde:'CHO',acide:'COOH'}[f]};
+   const name=(n,f)=>{const p=ORGA[n-1];return f==='alcane'?p+'ane':f==='alcool'?(n<=2?p+'anol':p+'an-1-ol'):f==='aldéhyde'?p+'anal':'acide '+p+'anoïque'};
+   const d=[...fams.filter(f=>f!==fam).map(f=>name(n,f)),n<5?name(n+1,fam):name(n-1,fam),n>1?name(n-1,fam):name(n+1,fam)];
+   return G(`Quel est le nom de la molécule ${sub(formula(n,fam))} ?`,name(n,fam),shuffle(d),`${n} atome(s) de carbone (préfixe « ${ORGA[n-1]} ») et famille ${fam}.`)}],
+'pc-synthese':[
+ ()=>{const nmax=one([.1,.2,.25,.5]),eta=one([.45,.6,.67,.75,.82]),M0=one([88,102,60,74]),m=nmax*eta*M0;return G(`On attend au maximum ${M(tn(nmax)+'\\ \\text{mol}')} de produit (${M('M='+M0+'\\ \\text{g·mol}^{-1}')}). On en obtient ${M(tn(m,1)+'\\ \\text{g}')}. Rendement ?`,M(tn(eta*100,0)+'\\ \\%'),[M(tn(m/nmax,0)+'\\ \\%'),M(tn(100-eta*100,0)+'\\ \\%'),M(tn(Math.min(99,eta*100+12),0)+'\\ \\%')],`${M('\\eta=\\dfrac{m/M}{n_{\\max}}=\\dfrac{'+tn(m,1)+'/'+M0+'}{'+tn(nmax)+'}')}.`)}],
+'pc-mouvement':[
+ ()=>{const a=nzi(1,5),b=ri(-4,6),c=ri(0,9),t=ri(1,4),v=2*a*t+b;return G(`${M('x(t)='+polyT([[a,'t^2'],[b,'t'],[c,'']]))} (SI). Vitesse à ${M('t='+t+'\\ \\text{s}')} ?`,M(v+'\\ \\text{m·s}^{-1}'),[M(a*t*t+b*t+c+'\\ \\text{m·s}^{-1}'),M(2*a+'\\ \\text{m·s}^{-1}'),M(a*t+b+'\\ \\text{m·s}^{-1}')],`${M('v_x=\\dfrac{dx}{dt}='+linT(2*a,b,'t'))}.`)},
+ ()=>{const v=one([10,15,20,25,30]),R=one([50,100,150,200]);return G(`Mouvement circulaire uniforme : ${M('v='+v+'\\ \\text{m·s}^{-1}')}, ${M('R='+R+'\\ \\text{m}')}. Accélération ?`,M(tn(v*v/R)+'\\ \\text{m·s}^{-2}'),[M(tn(v/R,3)+'\\ \\text{m·s}^{-2}'),M('0\\ \\text{m·s}^{-2}'),M(tn(v*R,0)+'\\ \\text{m·s}^{-2}')],`Accélération centripète ${M('a=\\dfrac{v^2}{R}')}.`)}],
+'pc-newton':[
+ ()=>{const h=one([5,20,45,80,125]),v=Math.sqrt(20*h);return G(`Chute libre sans vitesse initiale d'une hauteur ${M(h+'\\ \\text{m}')} (${M('g=10\\ \\text{m·s}^{-2}')}). Vitesse à l'arrivée ?`,M(v+'\\ \\text{m·s}^{-1}'),[M(20*h+'\\ \\text{m·s}^{-1}'),M(10*h+'\\ \\text{m·s}^{-1}'),M(tn(Math.sqrt(10*h),1)+'\\ \\text{m·s}^{-1}')],`Conservation de l'énergie mécanique : ${M('v=\\sqrt{2gh}')}.`)},
+ ()=>{const U=one([100,500,1000,2000]),d=one([.02,.04,.05,.1]);return G(`Tension ${M(U+'\\ \\text{V}')} entre deux plaques distantes de ${M(tn(d*100,0)+'\\ \\text{cm}')}. Champ électrique ?`,M(tn(U/d,0)+'\\ \\text{V·m}^{-1}'),[M(tn(U*d,1)+'\\ \\text{V·m}^{-1}'),M(tn(U/(d*100),0)+'\\ \\text{V·m}^{-1}'),M(tn(d/U,5)+'\\ \\text{V·m}^{-1}')],`${M('E=\\dfrac{U}{d}')} avec ${M('d')} en mètres.`)}],
+'pc-satellites':[
+ ()=>{const k=ri(2,5);return G(`Si la distance entre deux astres est multipliée par ${k}, la force gravitationnelle est :`,`divisée par ${k*k}`,[`divisée par ${k}`,`multipliée par ${k*k}`,`multipliée par ${k}`],`${M('F=G\\dfrac{m_Am_B}{d^2}')} : divisée par ${M(k+'^2')}.`)},
+ ()=>{const k=one([4,9]);return G(`D'après la 3e loi de Kepler, si le rayon de l'orbite est multiplié par ${k}, la période est multipliée par :`,String(Math.round(k**1.5)),[String(k),String(k*k),String(Math.round(Math.sqrt(k)))],`${M('T^2/a^3')} constant : ${M('T\\propto a^{3/2}')}.`)}],
+'pc-fluides':[
+ ()=>{const v1=one([1,1.5,2,3]),k=one([2,3,4]);return G(`Un fluide circule à ${M(tn(v1,1)+'\\ \\text{m·s}^{-1}')} ; la section du tuyau est divisée par ${k}. Nouvelle vitesse ?`,M(tn(v1*k,1)+'\\ \\text{m·s}^{-1}'),[M(tn(v1/k,2)+'\\ \\text{m·s}^{-1}'),M(tn(v1*k*k,1)+'\\ \\text{m·s}^{-1}'),M(tn(v1,1)+'\\ \\text{m·s}^{-1}')],`Conservation du débit : ${M('S_1v_1=S_2v_2')}.`)},
+ ()=>{const h=one([2,5,10,20,30]);return G(`Différence de pression entre la surface et ${h} m de profondeur dans l'eau (${M('\\rho=1000\\ \\text{kg·m}^{-3}')}, ${M('g=10')}) ?`,M(tn(1e4*h,0)+'\\ \\text{Pa}'),[M(tn(1e3*h,0)+'\\ \\text{Pa}'),M(tn(1e5*h,0)+'\\ \\text{Pa}'),M(tn(10*h,0)+'\\ \\text{Pa}')],`${M('\\Delta P=\\rho gh')}.`)}],
+'pc-thermodynamique':[
+ ()=>{const [mat,c]=one([['d\'eau',4180],['d\'aluminium',900],['de fer',450],['de cuivre',385]]),m=one([.5,1,2]),dT=one([10,20,40,50]);return G(`Énergie pour chauffer ${M(tn(m,1)+'\\ \\text{kg}')} ${mat} (${M('c='+tn(c,0))} J·kg⁻¹·K⁻¹) de ${M(dT+'\\ \\text{°C}')} ?`,M(tn(m*c*dT/1000,1)+'\\ \\text{kJ}'),[M(tn(c*dT/1000,1)+'\\ \\text{kJ}'),M(tn(m*c/dT/1000,3)+'\\ \\text{kJ}'),M(tn(m*c*dT,0)+'\\ \\text{kJ}')],`${M('Q=mc\\Delta T')}.`)},
+ ()=>{const W=one([100,200,300]),Q=one([-50,-80,40,120]);return G(`Un système reçoit un travail ${M('W='+W+'\\ \\text{J}')} et un transfert thermique ${M('Q='+Q+'\\ \\text{J}')}. Que vaut ${M('\\Delta U')} ?`,M(W+Q+'\\ \\text{J}'),[M(W-Q+'\\ \\text{J}'),M(-(W+Q)+'\\ \\text{J}'),M(W+'\\ \\text{J}')],`Premier principe : ${M('\\Delta U=W+Q')}.`)}],
+'pc-ondes':[
+ ()=>{const [n,dl]=one([[2,3],[10,10],[100,20],[4,6]]),L=one([40,50,60,70]);return G(`Une source produit ${M(L+'\\ \\text{dB}')}. Quel niveau produisent ${n} sources identiques ensemble ?`,M(L+dl+'\\ \\text{dB}'),[M(L*n+'\\ \\text{dB}'),M(L+'\\ \\text{dB}'),M(L+n+'\\ \\text{dB}')],`Les intensités s'additionnent : ${M('L+10\\log '+n)}.`)},
+ ()=>{const l=one([450,532,633,650]),D=one([1,1.5,2]),b=one([.2,.25,.5]);const i=l*1e-9*D/(b*1e-3)*1000;return G(`Fentes d'Young : ${M('\\lambda='+l+'\\ \\text{nm}')}, ${M('D='+tn(D,1)+'\\ \\text{m}')}, ${M('b='+tn(b)+'\\ \\text{mm}')}. Interfrange ?`,M(tn(i,2)+'\\ \\text{mm}'),[M(tn(i*10,2)+'\\ \\text{mm}'),M(tn(i/10,3)+'\\ \\text{mm}'),M(tn(i/D,2)+'\\ \\text{mm}')],`${M('i=\\dfrac{\\lambda D}{b}')} en mètres.`)}],
+'pc-lunette':[
+ ()=>{const f1=one([500,700,900,1000,1200]),f2=one([5,10,20,25]);return G(`Lunette afocale : objectif ${M(f1+'\\ \\text{mm}')}, oculaire ${M(f2+'\\ \\text{mm}')}. Grossissement ?`,M(f1/f2),[M(tn(f2/f1,3)),M(f1+f2),M(f1-f2)],`${M("G=\\dfrac{f'_1}{f'_2}")}.`)}],
+'pc-lumiere-photon':[
+ ()=>{const l=one([310,400,500,620,700]),E=1240/l;return G(`Énergie d'un photon de longueur d'onde ${M(l+'\\ \\text{nm}')} ? (${M('hc\\approx1240\\ \\text{eV·nm}')})`,M(tn(E,2)+'\\ \\text{eV}'),[M(tn(l/1240,3)+'\\ \\text{eV}'),M(tn(E*2,2)+'\\ \\text{eV}'),M(tn(E/2,2)+'\\ \\text{eV}')],`${M('E=\\dfrac{hc}{\\lambda}=\\dfrac{1240}{'+l+'}')}.`)},
+ ()=>{const P=one([100,250,500,1000]),r=one([.12,.15,.18,.2,.22]);return G(`Une cellule reçoit ${M(P+'\\ \\text{W}')} de lumière et fournit ${M(tn(P*r,0)+'\\ \\text{W}')} électriques. Rendement ?`,M(tn(r*100,0)+'\\ \\%'),[M(tn(100-r*100,0)+'\\ \\%'),M(tn(P/(P*r),1)+'\\ \\%'),M(tn(r,2)+'\\ \\%')],`${M('\\eta=\\dfrac{P_{\\text{él}}}{P_{\\text{lum}}}')}.`)}],
+'pc-circuit-rc':[
+ ()=>{const R=one([1,2.2,4.7,10]),C=one([10,47,100,220]),t=R*1e3*C*1e-6;return G(`Circuit RC : ${M('R='+tn(R,1)+'\\ \\text{k}\\Omega')}, ${M('C='+C+'\\ \\mu\\text{F}')}. Constante de temps ?`,M(tn(t,4)+'\\ \\text{s}'),[M(tn(t*1000,1)+'\\ \\text{s}'),M(tn(R*1e3/(C*1e-6),0)+'\\ \\text{s}'),M(tn(5*t,4)+'\\ \\text{s}')],`${M('\\tau=RC')} en unités SI (Ω et F).`)},
+ ()=>{const E=one([5,6,9,12]);return G(`Charge d'un condensateur sous ${M(E+'\\ \\text{V}')}. Tension ${M('u_C')} à ${M('t=\\tau')} ?`,M(tn(.63*E,1)+'\\ \\text{V}'),[M(tn(.37*E,1)+'\\ \\text{V}'),M(E+'\\ \\text{V}'),M(tn(E/2,1)+'\\ \\text{V}')],`${M('u_C(\\tau)=E(1-e^{-1})\\approx0{,}63E')}.`)}],
+'es-biodiversite':[
+ ()=>{const p=one([.1,.2,.3,.4,.6,.7,.8]);return G(`Hardy-Weinberg : fréquence de l'allèle A ${M('p='+tn(p))}. Fréquence des hétérozygotes Aa ?`,M(tn(2*p*(1-p),2)),[M(tn(p*p,2)),M(tn((1-p)**2,2)),M(tn(p*(1-p),2))],`${M('2pq=2\\times'+tn(p)+'\\times'+tn(1-p))}.`)},
+ ()=>{const n1=one([40,50,60,80]),n2=one([30,40,50]),m=one([5,8,10]);return G(`Capture-marquage-recapture : ${n1} individus marqués, puis ${n2} capturés dont ${m} marqués. Effectif estimé ?`,M(tn(n1*n2/m,0)),[M(n1+n2-m),M(tn(n1*m/n2,0)),M(n1*n2)],`${M('N\\approx\\dfrac{n_1\\times n_2}{m}')}.`)}],
+'es-energie-climat':[
+ ()=>{const P=one([.5,1,1.5,2,3]),h=one([2,3,4,5]);return G(`Un appareil de ${M(tn(P,1)+'\\ \\text{kW}')} fonctionne ${h} h. Énergie consommée ?`,M(tn(P*h,1)+'\\ \\text{kWh}'),[M(tn(P/h,2)+'\\ \\text{kWh}'),M(tn(P*h*60,0)+'\\ \\text{kWh}'),M(tn(P+h,1)+'\\ \\text{kWh}')],`${M('E=P\\times\\Delta t')}.`)}],
+'es-transport-electricite':[
+ ()=>{const k=ri(2,10);return G(`À puissance transportée égale, on multiplie la tension par ${k}. Les pertes par effet Joule sont :`,`divisées par ${k*k}`,[`divisées par ${k}`,`multipliées par ${k}`,`inchangées`],`${M('P_J=R\\dfrac{P^2}{U^2}')}.`)}],
+'es-demographie':[
+ ()=>{const P0=one([1000,2000,5000]),t=one([.02,.05,.1]),n=ri(2,4),Pn=P0*(1+t)**n;return G(`Population de ${P0} individus, croissance de ${tn(t*100,0)} % par an (modèle exponentiel). Effectif après ${n} ans ?`,M(tn(Pn,0)),[M(tn(P0*(1+t*n),0)),M(tn(P0*t*n,0)),M(tn(P0*(1+t)**(n+1),0))],`${M('P_n=P_0(1+t)^n')}.`)}],
+'es-atouts-electricite':[
+ ()=>{const R=one([.5,1,2,5]),I=one([2,4,5,10]);return G(`Pertes par effet Joule dans un câble de ${M(tn(R,1)+'\\ \\Omega')} parcouru par ${M(I+'\\ \\text{A}')} ?`,M(tn(R*I*I,0)+'\\ \\text{W}'),[M(tn(R*I,1)+'\\ \\text{W}'),M(tn(R*R*I,1)+'\\ \\text{W}'),M(tn(I*I/R,1)+'\\ \\text{W}')],`${M('P_J=RI^2')}.`)}],
+'es-electricite-histoire':[
+ ()=>{const P=one([500,800,1000]),r=one([.15,.18,.2,.22]);return G(`Un panneau reçoit ${M(P+'\\ \\text{W}')} et fournit ${M(tn(P*r,0)+'\\ \\text{W}')}. Rendement ?`,M(tn(r*100,0)+'\\ \\%'),[M(tn(100-r*100,0)+'\\ \\%'),M(tn(r*10,1)+'\\ \\%'),M(tn(1/r,1)+'\\ \\%')],`${M('\\eta=\\dfrac{P_{\\text{utile}}}{P_{\\text{reçue}}}')}.`)}],
+'anglais-irreguliers-en':[
+ ()=>{const [b,p,pp]=one(EN_IRR);return G(`Quel est le prétérit de « ${b} » ?`,p,[enReg(b),pp!==p?pp:enReg(p),b,p+'ed'],`${b} / ${p} / ${pp}.`)},
+ ()=>{const [b,p,pp]=one(EN_IRR);return G(`Quel est le participe passé de « ${b} » ?`,pp,[enReg(b),pp!==p?p:enReg(pp),b,pp+'ed'],`${b} / ${p} / ${pp}.`)}],
+'anglais-temps-en':[
+ ()=>{const isFor=Math.random()<.5,x=isFor?one(['three years','ten minutes','a long time','two weeks','ages']):one(['2019','last summer','Monday','I was a child','January']);const ans=isFor?'for':'since';return G(`I have lived in Leeds ___ ${x}.`,ans,['for','since','ago','during'].filter(w=>w!==ans),`${isFor?'For + durée':'Since + point de départ'} avec le present perfect.`)},
+ ()=>{const past=Math.random()<.5,m=past?one(['last year','in 2020','two days ago','yesterday']):one(['three times','before','so far','many times']);const ans=past?'visited':'have visited';return G(`I ___ Rome ${m}.`,ans,['visited','have visited','visit','am visiting'].filter(w=>w!==ans),`${past?'Moment passé daté : prétérit.':'Bilan / expérience sans date : present perfect.'}`)}],
+'anglais-modaux-en':[
+ ()=>{const [s,ans,why]=one([['You ___ smoke here: it is forbidden.','mustn\'t','Interdiction.'],['Tomorrow is Sunday, so I ___ get up early.','don\'t have to','Absence d\'obligation.'],['He isn\'t answering. He ___ be asleep.','must','Forte probabilité.'],['You look tired. You ___ go to bed.','should','Conseil.'],['It ___ rain later, take an umbrella just in case.','might','Faible probabilité.']]);return G(s,ans,['mustn\'t','don\'t have to','must','should','might'].filter(w=>w!==ans),why)}],
+'anglais-conditionnel-en':[
+ ()=>{const [s,v1,v2]=one([['we','stay at home','rain'],['they','cancel the match','snow'],['I','take a taxi','miss the bus']]);const ans=v2==='miss the bus'?'miss':v2.split(' ')[0]+'s';return G(`If it ___ tomorrow, ${s} will ${v1}.`.replace('If it ___ tomorrow','If '+(v2==='miss the bus'?'I ___ the bus':'it ___ tomorrow')),v2==='miss the bus'?'miss':ans,v2==='miss the bus'?['will miss','missed','had missed']:['will '+v2,v2+'ed','had '+v2+'ed'],`Type 1 (condition réelle) : if + présent, will + base verbale.`)},
+ ()=>{const [v,inf,res]=one([['had','have','travel more'],['were','be','buy a house'],['knew','know','tell you']]);const subj=v==='were'?'If I ___ rich':v==='knew'?'If I ___ the answer':'If I ___ more time';return G(`${subj}, I would ${res}.`,v,[inf,'would '+inf,'had '+(v==='had'?'had':v==='were'?'been':'known')],`Type 2 (hypothèse) : if + prétérit, would + base verbale.`)},
+ ()=>{const [cond,base,pp]=one([['had studied','pass','passed'],['had left earlier','catch','caught'],['had listened','understand','understood']]);return G(`If she ${cond}, she ___ the ${base==='pass'?'exam':base==='catch'?'train':'lesson'}.`,'would have '+pp,['would '+base,'will '+base,'had '+pp],`Type 3 (regret, passé) : if + plus-que-parfait, would have + participe passé.`)}],
+'allemand-temps-de':[],
+'allemand-declinaisons-de':[
+ ()=>{const T={masculin:['der','den','dem','des'],féminin:['die','die','der','der'],neutre:['das','das','dem','des'],pluriel:['die','die','den','der']},C=['nominatif','accusatif','datif','génitif'],g=one(Object.keys(T)),c=ri(0,3),ans=T[g][c];return G(`Article défini, ${g}, ${C[c]} ?`,ans,['der','die','das','den','dem','des'].filter(x=>x!==ans).sort(()=>Math.random()-.5),`Tableau des articles définis : ${g} → ${T[g].join(' / ')}.`)},
+ ()=>{const T={masculin:['ein','einen','einem','eines'],féminin:['eine','eine','einer','einer'],neutre:['ein','ein','einem','eines']},C=['nominatif','accusatif','datif','génitif'],g=one(Object.keys(T)),c=ri(0,3),ans=T[g][c];return G(`Article indéfini, ${g}, ${C[c]} ?`,ans,['ein','eine','einen','einem','einer','eines'].filter(x=>x!==ans).sort(()=>Math.random()-.5),`${g} → ${T[g].join(' / ')}.`)}],
+'allemand-prepositions-de':[
+ ()=>{const L={accusatif:['durch','für','gegen','ohne','um'],datif:['aus','bei','mit','nach','seit','von','zu'],génitif:['wegen','trotz','während','statt'],'accusatif ou datif (Wohin ? / Wo ?)':['in','an','auf','über','unter','vor','hinter','neben','zwischen']},k=one(Object.keys(L)),p=one(L[k]);return G(`La préposition « ${p} » est suivie :`,'du '+k.replace(/^accusatif ou datif/,'accusatif ou du datif'),Object.keys(L).filter(x=>x!==k).map(x=>'du '+x.replace(/^accusatif ou datif/,'accusatif ou du datif')),`« ${p} » : ${k}.`)}],
+'allemand-verbes-forts-de':[
+ ()=>{const [i,p,pp]=one(DE_IRR);return G(`Prétérit (er) de « ${i} » ?`,p,[i.replace(/en$/,'te'),pp.split(' ')[1],DE_IRR.find(v=>v[0]!==i&&v[1][0]===p[0])?.[1]||i.replace(/en$/,'t')],`${i} – ${p} – ${pp}.`)},
+ ()=>{const [i,p,pp]=one(DE_IRR),aux=pp.split(' ')[0],part=pp.split(' ')[1],other=aux==='ist'?'hat':'ist';return G(`Parfait (er) de « ${i} » ?`,`er ${pp}`,[`er ${other} ${part}`,`er ${aux} ge${i.replace(/en$/,'t')}`,`er ${aux} ${p}`],`${i} se conjugue avec ${aux==='ist'?'sein (déplacement / changement d\'état)':'haben'} : ${pp}.`)}]
+};
+GEN['allemand-temps-de']=GEN['allemand-verbes-forts-de'];
 
 /* ---------- Navigation ---------- */
 const UI={tab:{},stab:{},chatCtx:null,lastRoute:''};
@@ -8063,7 +9166,7 @@ function viewChapter(ch){
   const S=SBY[ch.sid],idx=S.chapters.indexOf(ch),tab=UI.tab[ch.id]||'ess';
   const n=chapNote(ch.id),st=status(ch.id),cards=chapterCards(ch);
   const mastered=cards.filter(c=>(P.cards[c.key]?.box||0)>=4).length;
-  const nq=baseQuestions(ch).length+genQuestions(ch).length;
+  const nqv=baseQuestions(ch).length+genQuestions(ch).length,nq=(GEN[ch.id]||[]).length?nqv+'+ (calculs illimités)':nqv;
   const prev=S.chapters[idx-1],next=S.chapters[idx+1];
   let h=`<div class="crumbs"><a href="#matieres">Matières</a><span>›</span><a href="#m-${S.id}">${esc(S.name)}</a>${ch.theme?`<span>›</span><span>${esc(ch.theme)}</span>`:''}</div>
   <section class="chap-head" style="${subjVars(S)}"><div class="row" style="gap:8px"><span class="chip s">${esc(S.short)} · Chapitre ${idx+1}</span><span class="chip ${st.c}">${st.t}</span></div>
@@ -8092,7 +9195,7 @@ function chapterTab(ch,tab){
   }
   if(tab==='qcm'){
     const hist=(P.quiz[ch.id]||[]).slice().reverse();
-    return`<div class="grid g2"><div class="panel"><h2>Se tester</h2><p class="muted">10 questions tirées au hasard parmi ${baseQuestions(ch).length+genQuestions(ch).length}. Les questions que tu as déjà ratées reviennent plus souvent. Ta note compte dans ta moyenne (moyenne des 3 derniers essais).</p>
+    return`<div class="grid g2"><div class="panel"><h2>Se tester</h2><p class="muted">10 questions tirées au hasard parmi ${baseQuestions(ch).length+genQuestions(ch).length}${(GEN[ch.id]||[]).length?', plus des questions de calcul inventées à chaque fois':''}. Chaque nouveau QCM privilégie les questions que tu n'as pas encore vues ; celles que tu as ratées reviennent plus souvent. Ta note compte dans ta moyenne (moyenne des 3 derniers essais).</p>
       <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="quiz" data-c="${ch.id}">QCM 10 questions</button><button class="btn" data-act="quiz20" data-c="${ch.id}">Version longue (20)</button><button class="btn" data-act="ai-quiz" data-c="${ch.id}">5 questions inédites (IA)</button></div><p class="small muted" style="margin-top:10px" id="ai-quiz-msg"></p></div>
       <div class="panel"><h2>Mes essais</h2>${hist.length?`<div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Questions</th><th>Note</th></tr></thead><tbody>${hist.slice(0,8).map(r=>`<tr><td>${new Date(r.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td><td class="num">${r.n}</td><td class="num" style="color:${noteColor(r.s)};font-weight:700">${fmtNote(r.s)}/20</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Pas encore d\'essai. Lance ton premier QCM !</div>'}</div></div>`;
   }
@@ -8139,7 +9242,7 @@ function recos(){
   return out.sort((a,b)=>b.p-a.p);
 }
 function insights(){
-  const out=[],names={date:'les dates',vocab:'le vocabulaire',citation:'les auteurs et citations',cours:'les notions du cours'};
+  const out=[],names={date:'les dates',vocab:'le vocabulaire',citation:'les auteurs et citations',cours:'les notions du cours',calc:'les calculs et applications'};
   Object.entries(P.kinds).forEach(([sid,k])=>{const S=SBY[sid];if(!S)return;
     Object.entries(k).forEach(([kind,v])=>{const tot=v.ok+v.ko;if(tot>=6&&v.ko/tot>=.4&&names[kind])out.push({t:`${esc(S.short)} : ${names[kind]} te coûtent des points`,d:`${Math.round(v.ko/tot*100)} % d'erreurs sur ce type de question. ${kind==='date'?'Utilise la frise chronologique et les flashcards Dates.':kind==='vocab'?'Revois l\'onglet Vocabulaire de la matière.':kind==='citation'?'Associe chaque auteur à une seule idée forte.':'Relis les fiches et fais les exercices types.'}`,href:'#m-'+sid})})});
   return out;
@@ -8257,6 +9360,7 @@ function finishQuiz(timeUp){
     const sid=CH[q.chap]?.sid;if(sid){const k=(P.kinds[sid]=P.kinds[sid]||{});const kk=k[q.kind]||(k[q.kind]={ok:0,ko:0});good?kk.ok++:kk.ko++}
     if(good){delete P.errors[q.key]}else{P.errors[q.key]={chap:q.chap,kind:q.kind,q:q.q,o:q.o,a:q.a,e:q.e||'',ai:!!q.ai,t:Date.now(),n:(P.errors[q.key]?.n||0)+1}}
   });
+  P.qrecent=P.qrecent||{};Q.list.forEach(q=>{if(!q.key||q.kind==='calc'||q.ai||!CH[q.chap])return;const k=q.key.slice(q.key.indexOf('#')+1),a=(P.qrecent[q.chap]||[]).filter(x=>x!==k);a.push(k);P.qrecent[q.chap]=a.slice(-40)});
   const s=Math.round(ok/tot*200)/10;
   Object.entries(per).forEach(([id,c])=>{(P.quiz[id]=P.quiz[id]||[]).push({s:Math.round(c.ok/c.n*200)/10,n:c.n,t:Date.now()});if(P.quiz[id].length>12)P.quiz[id].shift()});
   P.hist.push({title:Q.title,s,n:tot,t:Date.now()});if(P.hist.length>40)P.hist.shift();
@@ -8271,7 +9375,7 @@ function finishQuiz(timeUp){
   else if(s>=8)advice='C\'est fragile. Reprends la fiche « L\'essentiel », fais les flashcards, puis retente le QCM demain.';
   else advice='Pas de panique : repars de la fiche, lis-la en cachant les réponses, puis fais les flashcards avant de retenter.';
   const kindErr={};wrong.forEach(q=>kindErr[q.kind]=(kindErr[q.kind]||0)+1);
-  const kindTxt={date:'dates',vocab:'vocabulaire',citation:'auteurs / citations',cours:'notions du cours',ia:'questions IA'};
+  const kindTxt={date:'dates',vocab:'vocabulaire',citation:'auteurs / citations',cours:'notions du cours',ia:'questions IA',calc:'calculs et applications'};
   Q=null;
   $('#session').innerHTML=`<div class="sess"><div class="sess-top"><button class="btn sm ghost" data-act="quit">✕ Fermer</button></div>
    <div class="qcard"><div class="result-head">${ring(s)}<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><span class="label">${esc(last.title)}${timeUp?' · temps écoulé':''}</span><h2>${mention(s)} · ${ok}/${tot} bonnes réponses</h2><p>${advice}</p>
