@@ -324,6 +324,9 @@ table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:
   #chat{width:100vw;border-left:0}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+/* Fonctions IA masquées hors de Claude */
+html.no-ai .ai-only{display:none!important}
+html.no-ai #tabbar{grid-template-columns:repeat(4,1fr)}
 </style>
 
 <div id="app">
@@ -352,10 +355,10 @@ table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:
   <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
   <a href="#matieres" data-r="matieres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Matières</a>
   <a href="#reviser" data-r="reviser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Réviser</a>
-  <button id="tab-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Prof IA</button>
+  <button id="tab-ia" class="ai-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Prof IA</button>
   <a href="#stats" data-r="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Notes</a>
 </nav>
-<button id="fab" aria-label="Ouvrir le Prof IA"><span class="avatar">IA</span>Prof IA</button>
+<button id="fab" class="ai-only" aria-label="Ouvrir le Prof IA"><span class="avatar">IA</span>Prof IA</button>
 <section id="chat" hidden aria-label="Prof IA">
   <div class="chat-h"><div class="avatar">IA</div><div class="who"><b>Prof IA</b><span class="ctx" id="chat-ctx">Toutes matières</span></div>
     <button class="btn sm ghost" id="chat-clear">Effacer</button><button class="btn sm ghost" id="chat-close" aria-label="Fermer">✕</button></div>
@@ -8506,6 +8509,7 @@ const FILES=['maths','expertes','pc','philo','histoire','geo','es','emc','anglai
 const SUJ={};
 const CLAUDE_URL='https://claude.ai/artifact/U4Z5qoimbezMY9zrtqKCvZ';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
+document.documentElement.classList.toggle('no-ai',!IN_CLAUDE);
 const NO_AI_HTML=`<p class="muted">Cette fonction utilise le Prof IA : elle marche dans la version Claude de l'application. <a href="${CLAUDE_URL}" target="_blank" rel="noopener">Ouvrir Cap Terminale dans Claude</a> (ta progression peut y être transférée avec « Exporter / importer ma progression » dans Notes & analyse).</p>`;
 const LABEL={def:'Définition',formule:'Formule',prop:'Propriété',theo:'Théorème',methode:'Méthode',piege:'Piège à éviter',citation:'Citation',auteur:'Auteur',exemple:'Exemple',notion:'À retenir',repere:'Repère',astuce:'Astuce',date:'Date clé',plan:'Plan type',probleme:'Problématique'};
 const CARD_TYPES=['def','formule','prop','theo','auteur','notion','repere'];
@@ -9030,7 +9034,7 @@ function dueCards(){const d=dayNum();return Object.entries(P.cards).filter(([k,v
 function sideRefresh(){
   const r=route().name;
   const due=dueCards(),err=Object.keys(P.errors).length;
-  $('#nav-main').innerHTML=[['accueil','Accueil',''],['reviser','Réviser aujourd\'hui',due+err?due+err:''],['sujets','Sujets type bac',''],['correction','Corriger un sujet (photo)',''],['pomodoro','Pomodoro',POMO.run?'en cours':''],['controles','Mes contrôles',upcoming().length||''],['notes-lycee','Mes notes du lycée',P.grades.length||''],['stats','Notes & analyse','']]
+  $('#nav-main').innerHTML=[['accueil','Accueil',''],['reviser','Réviser aujourd\'hui',due+err?due+err:''],['sujets','Sujets type bac',''],...(IN_CLAUDE?[['correction','Corriger un sujet (photo)','']]:[]),['pomodoro','Pomodoro',POMO.run?'en cours':''],['controles','Mes contrôles',upcoming().length||''],['notes-lycee','Mes notes du lycée',P.grades.length||''],['stats','Notes & analyse','']]
     .map(([k,l,c])=>`<a href="#${k}" class="${r===k?'on':''}">${ico(k)}${l}${c!==''?`<span class="count">${c}</span>`:''}</a>`).join('');
   $('#nav-subj').innerHTML=SUBJ.map(S=>{const n=subjNote(S);const on=(r==='m'&&route().id===S.id)||(r==='c'&&CH[route().id]?.sid===S.id);
     return`<a href="#m-${S.id}" class="${on?'on':''}" style="--sc:var(--c-${S.id})"><span class="dot"></span>${esc(S.short)}<span class="avg">${S.coef?fmtNote(n):''}</span></a>`}).join('');
@@ -9040,7 +9044,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith('m-')&&SBY[h.slice(2)])return{name:'m',id:h.slice(2)};
   if(h.startsWith('c-')&&CH[h.slice(2)])return{name:'c',id:h.slice(2)};
-  if(['accueil','matieres','reviser','controles','stats','sujets','correction','pomodoro','notes-lycee'].includes(h))return{name:h};
+  if(['accueil','matieres','reviser','controles','stats','sujets','correction','pomodoro','notes-lycee'].includes(h)&&(IN_CLAUDE||h!=='correction'))return{name:h};
   return{name:'accueil'};
 }
 function render(){
@@ -9085,7 +9089,7 @@ function viewHome(){
       <div><span class="chip st-blue">1 · Lire</span><p style="margin-top:6px">Ouvre un chapitre et lis <b>L'essentiel</b> : formules, définitions, dates et schémas à connaître.</p></div>
       <div><span class="chip st-amber">2 · Mémoriser</span><p style="margin-top:6px">Fais les <b>flashcards</b>. Dis honnêtement si tu savais : l'app te les redonne au bon moment.</p></div>
       <div><span class="chip st-green">3 · Se tester</span><p style="margin-top:6px">Lance le <b>QCM</b> : tu obtiens une note sur 20, ta moyenne se calcule et l'app te dit quoi retravailler.</p></div>
-      <div><span class="chip s" style="--sc:var(--c-expertes)">4 · Demander</span><p style="margin-top:6px">Bloqué·e ? Le bouton <b>Prof IA</b> répond à tes questions sur le chapitre ouvert.</p></div>
+      <div class="ai-only"><span class="chip s" style="--sc:var(--c-expertes)">4 · Demander</span><p style="margin-top:6px">Bloqué·e ? Le bouton <b>Prof IA</b> répond à tes questions sur le chapitre ouvert.</p></div>
     </div></section>`;
   h+=`<section class="grid g4">
     <div class="tile"><span class="label">Moyenne générale</span><span class="big num" style="color:${noteColor(g)}">${fmtNote(g)}<small>/20</small></span><span class="small muted">${cov}/${tot} chapitres évalués</span></div>
@@ -9096,7 +9100,7 @@ function viewHome(){
   h+=`<section class="grid g2">${nxt?controlCard(nxt,true):`<div class="panel"><h2>Prochain contrôle</h2><p class="muted">Ajoute la date de ton prochain contrôle : l'application te prépare un plan de révision jour par jour.</p><div class="actions" style="margin-top:12px"><a class="btn primary" href="#controles">Ajouter un contrôle</a></div></div>`}
     <div class="panel"><h2>Sur quoi travailler</h2>${recoList(5)}</div></section>`;
   h+=`<section style="display:flex;flex-direction:column;gap:12px"><div class="row between"><h2>Mes matières</h2><a class="btn sm ghost" href="#matieres">Tout voir</a></div><div class="grid g3">${SUBJ.map(subjCard).join('')}</div></section>`;
-  const tools=[['sujets','Sujets type bac','Des contrôles complets avec corrigé et barème.'],['correction','Corriger un sujet (photo)','Photographie un contrôle : correction, indices ou correction de ta copie.'],['pomodoro','Pomodoro','Blocs de travail chronométrés et temps passé par matière.'],['notes-lycee','Mes notes du lycée','Importe tes notes de l\'ENT pour des conseils sur mesure.'],['controles','Mes contrôles','Un plan de révision jour par jour avant chaque contrôle.'],['reviser','Réviser aujourd\'hui','Flashcards du jour, erreurs à refaire, contrôle blanc.']];
+  const tools=[['sujets','Sujets type bac','Des contrôles complets avec corrigé et barème.'],...(IN_CLAUDE?[['correction','Corriger un sujet (photo)','Photographie un contrôle : correction, indices ou correction de ta copie.']]:[]),['pomodoro','Pomodoro','Blocs de travail chronométrés et temps passé par matière.'],['notes-lycee','Mes notes du lycée',IN_CLAUDE?'Importe tes notes de l\'ENT pour des conseils sur mesure.':'Ajoute tes notes du lycée pour suivre ta moyenne.'],['controles','Mes contrôles','Un plan de révision jour par jour avant chaque contrôle.'],['reviser','Réviser aujourd\'hui','Flashcards du jour, erreurs à refaire, contrôle blanc.']];
   h+=`<section style="display:flex;flex-direction:column;gap:12px"><h2>Outils</h2><div class="grid g3">${tools.map(([k,t,d])=>`<a class="tool" href="#${k}">${ico(k)}<div><b>${t}</b><div class="small muted">${d}</div></div></a>`).join('')}</div></section>`;
   const tip=TIPS[dayNum()%TIPS.length];
   h+=`<section class="panel" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start"><div class="subj-ico" style="--sc:var(--green)">✓</div><div><span class="label">Conseil du jour</span><p style="margin-top:4px">${tip}</p></div></section>`;
@@ -9172,7 +9176,7 @@ function viewChapter(ch){
   <section class="chap-head" style="${subjVars(S)}"><div class="row" style="gap:8px"><span class="chip s">${esc(S.short)} · Chapitre ${idx+1}</span><span class="chip ${st.c}">${st.t}</span></div>
    <h1>${esc(ch.title)}</h1>${ch.resume?`<p class="muted" style="max-width:70ch">${fmt(ch.resume)}</p>`:''}
    <div class="pills"><span class="chip">Note : <b class="num" style="color:${noteColor(n)}">${fmtNote(n)}${n==null?'':'/20'}</b></span><span class="chip">Flashcards maîtrisées : <b class="num">${mastered}/${cards.length}</b></span><span class="chip">${nq} questions</span><span class="chip">${ch.exos.length} exercice${ch.exos.length>1?'s':''} type</span></div>
-   <div class="actions"><button class="btn primary" data-act="quiz" data-c="${ch.id}">Lancer le QCM (10 questions)</button><button class="btn" data-act="cards" data-c="${ch.id}">Réviser les flashcards</button><button class="btn" data-act="ask" data-c="${ch.id}">Poser une question au Prof IA</button></div></section>
+   <div class="actions"><button class="btn primary" data-act="quiz" data-c="${ch.id}">Lancer le QCM (10 questions)</button><button class="btn" data-act="cards" data-c="${ch.id}">Réviser les flashcards</button><button class="btn ai-only" data-act="ask" data-c="${ch.id}">Poser une question au Prof IA</button></div></section>
   <div class="tabs" style="${subjVars(S)}">${[['ess','L\'essentiel'],['cards','Flashcards'],['qcm','QCM'],['exos','Exercices types'],['tips','Conseils']].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
   <div id="tabbody" style="display:flex;flex-direction:column;gap:16px;${subjVars(S)}">${chapterTab(ch,tab)}</div>
   <div class="row between" style="margin-top:10px">${prev?`<a class="btn ghost" href="#c-${prev.id}">‹ ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="#c-${next.id}">${esc(next.title)} ›</a>`:''}</div>`;
@@ -9196,11 +9200,11 @@ function chapterTab(ch,tab){
   if(tab==='qcm'){
     const hist=(P.quiz[ch.id]||[]).slice().reverse();
     return`<div class="grid g2"><div class="panel"><h2>Se tester</h2><p class="muted">10 questions tirées au hasard parmi ${baseQuestions(ch).length+genQuestions(ch).length}${(GEN[ch.id]||[]).length?', plus des questions de calcul inventées à chaque fois':''}. Chaque nouveau QCM privilégie les questions que tu n'as pas encore vues ; celles que tu as ratées reviennent plus souvent. Ta note compte dans ta moyenne (moyenne des 3 derniers essais).</p>
-      <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="quiz" data-c="${ch.id}">QCM 10 questions</button><button class="btn" data-act="quiz20" data-c="${ch.id}">Version longue (20)</button><button class="btn" data-act="ai-quiz" data-c="${ch.id}">5 questions inédites (IA)</button></div><p class="small muted" style="margin-top:10px" id="ai-quiz-msg"></p></div>
+      <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="quiz" data-c="${ch.id}">QCM 10 questions</button><button class="btn" data-act="quiz20" data-c="${ch.id}">Version longue (20)</button><button class="btn ai-only" data-act="ai-quiz" data-c="${ch.id}">5 questions inédites (IA)</button></div><p class="small muted" style="margin-top:10px" id="ai-quiz-msg"></p></div>
       <div class="panel"><h2>Mes essais</h2>${hist.length?`<div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Questions</th><th>Note</th></tr></thead><tbody>${hist.slice(0,8).map(r=>`<tr><td>${new Date(r.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td><td class="num">${r.n}</td><td class="num" style="color:${noteColor(r.s)};font-weight:700">${fmtNote(r.s)}/20</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Pas encore d\'essai. Lance ton premier QCM !</div>'}</div></div>`;
   }
   if(tab==='exos'){
-    if(!ch.exos.length)return'<div class="empty">Pas d\'exercice type pour ce chapitre. Demande au Prof IA de t\'en proposer un !</div>';
+    if(!ch.exos.length)return'<div class="empty">Pas d\'exercice type pour ce chapitre.'+(IN_CLAUDE?' Demande au Prof IA de t\'en proposer un !':'')+'</div>';
     return ch.exos.map((e,i)=>{const k=ch.id+'~'+i,st=P.exos[k];return`<article class="exo"><div class="row between"><h3>Exercice ${i+1} · ${fmt(e.titre)}</h3>${st?`<span class="chip ${st==='ok'?'st-green':'st-red'}">${st==='ok'?'Réussi':'À refaire'}</span>`:''}</div>
       <div class="enonce">${fmt(e.enonce)}</div>
       ${e.indices.map((x,j)=>`<div class="hint" hidden data-hint="${i}-${j}"><span class="label">Indice ${j+1}</span><div>${fmt(x)}</div></div>`).join('')}
@@ -9319,7 +9323,7 @@ function viewStats(){
   <section class="panel"><h2>Moyennes par matière</h2><div class="hbars">${SUBJ.filter(S=>S.coef).map(S=>{const n=subjNote(S);return`<div class="hbar" style="${subjVars(S)}"><a href="#m-${S.id}" style="color:var(--ink);text-decoration:none;font-weight:700">${esc(S.short)}</a><div class="track"><i style="width:${n==null?0:n/20*100}%"></i><span class="ten" title="10/20"></span></div><span class="v" style="color:${noteColor(n)}">${fmtNote(n)}</span></div>`}).join('')}</div><p class="small muted" style="margin-top:10px">Le trait vertical marque 10/20.</p></section>
   ${(()=>{const gm=gradesBySubj();const rows=SUBJ.filter(S=>S.coef&&(gm[S.id]||subjNote(S)!=null||S.sujets.some(x=>sujetNote(x.id)!=null)));if(!rows.length)return'';return`<section class="panel"><h2>Appli, sujets type bac et notes du lycée</h2><div class="tscroll"><table class="t"><thead><tr><th>Matière</th><th>QCM de l'appli</th><th>Sujets type bac</th><th>Notes du lycée</th></tr></thead><tbody>${rows.map(S=>{const sj=S.sujets.map(x=>sujetNote(x.id)).filter(x=>x!=null);const sa=sj.length?sj.reduce((a,b)=>a+b,0)/sj.length:null;const g=gm[S.id]?gm[S.id].avg:null;return`<tr><td><a href="#m-${S.id}" style="color:var(--ink)">${esc(S.short)}</a></td><td class="num" style="color:${noteColor(subjNote(S))}">${fmtNote(subjNote(S))}</td><td class="num" style="color:${noteColor(sa)}">${fmtNote(sa)}</td><td class="num" style="color:${noteColor(g)}">${fmtNote(g)}</td></tr>`}).join('')}</tbody></table></div><p class="small muted" style="margin-top:8px">Ajoute tes vraies notes dans <a href="#notes-lycee">Mes notes du lycée</a> pour comparer.</p></section>`})()}
   <section class="panel"><h2>Sur quoi travailler</h2>${recoList(10)}</section>
-  <section class="panel"><div class="row between"><h2 style="margin:0">Analyse personnalisée par l'IA</h2><button class="btn primary" data-act="ai-analyse">Analyser mes résultats</button></div><p class="small muted" style="margin-top:8px">Le Prof IA lit tes notes et tes erreurs, puis te propose un plan de travail précis.</p><div id="ai-analyse" style="margin-top:12px"></div></section>
+  <section class="panel ai-only"><div class="row between"><h2 style="margin:0">Analyse personnalisée par l'IA</h2><button class="btn primary" data-act="ai-analyse">Analyser mes résultats</button></div><p class="small muted" style="margin-top:8px">Le Prof IA lit tes notes et tes erreurs, puis te propose un plan de travail précis.</p><div id="ai-analyse" style="margin-top:12px"></div></section>
   <section class="panel"><h2>Détail par chapitre</h2>${SUBJ.map(S=>{const rows=S.chapters.filter(c=>chapNote(c.id)!=null);if(!rows.length)return'';return`<h3 style="margin:14px 0 6px;${subjVars(S)};color:var(--sc)">${esc(S.name)}</h3><div class="tscroll"><table class="t"><thead><tr><th>Chapitre</th><th>Essais</th><th>Dernière</th><th>Note</th><th>État</th></tr></thead><tbody>${rows.map(c=>{const a=P.quiz[c.id],n=chapNote(c.id),st=status(c.id);return`<tr><td><a href="#c-${c.id}" style="color:var(--ink)">${esc(c.title)}</a></td><td class="num">${a.length}</td><td class="num">${fmtNote(a[a.length-1].s)}</td><td class="num" style="font-weight:700;color:${noteColor(n)}">${fmtNote(n)}</td><td><span class="chip ${st.c}">${st.t}</span></td></tr>`}).join('')}</tbody></table></div>`}).join('')||'<div class="empty">Tes notes apparaîtront ici après ton premier QCM.</div>'}</section>
   <section class="panel"><h2>Derniers entraînements</h2>${P.hist.length?`<div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Entraînement</th><th>Questions</th><th>Note</th></tr></thead><tbody>${P.hist.slice().reverse().slice(0,15).map(r=>`<tr><td>${new Date(r.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td><td>${esc(r.title)}</td><td class="num">${r.n}</td><td class="num" style="font-weight:700;color:${noteColor(r.s)}">${fmtNote(r.s)}/20</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun entraînement pour l\'instant.</div>'}</section>
   <section class="panel"><h2>Exporter / importer ma progression</h2><p class="small muted" style="margin-bottom:10px">Pour passer ta progression d'un appareil à l'autre (PC, téléphone, version Claude) : exporte ici, puis importe sur l'autre appareil. Les deux progressions sont <b>fusionnées</b> : rien n'est perdu.</p>
@@ -9347,7 +9351,7 @@ function drawQuiz(){
    <div class="row" style="gap:8px"><span class="chip s">${esc(Q.title)}</span>${CH[q.chap]&&Q.opts.mixed?`<span class="chip">${esc(CH[q.chap].title)}</span>`:''}</div>
    <div class="qcard"><div class="q">${q.ai?esc(q.q):fmt(q.q)}</div><div class="opts">${q.order.map((oi,k)=>{let cls='';if(a!=null){if(oi===q.a)cls='good';else if(oi===a)cls='bad'}return`<button class="opt ${cls}" data-opt="${oi}" ${a!=null?'disabled':''}><span class="l">${letters[k]}</span><span class="o">${q.ai?esc(q.o[oi]):fmt(q.o[oi])}</span></button>`}).join('')}</div>
    ${a!=null?`<div class="expl ${a===q.a?'ok':'ko'}"><b>${a===q.a?'Bonne réponse !':'Pas tout à fait.'}</b> ${q.e?(q.ai?esc(q.e):fmt(q.e)):''}${a!==q.a?`<div style="margin-top:6px">Réponse attendue : <b>${q.ai?esc(q.o[q.a]):fmt(q.o[q.a])}</b></div>`:''}</div>
-   <div class="row between"><button class="btn sm ghost" data-act="q-ask">Je ne comprends pas → Prof IA</button><button class="btn primary" data-act="q-next" id="q-next">${Q.i+1<Q.list.length?'Question suivante':'Voir ma note'} →</button></div>`:`<p class="small muted">Astuce : touches 1 à 4 pour répondre, Entrée pour continuer.</p>`}</div></div>`;
+   <div class="row between"><button class="btn sm ghost ai-only" data-act="q-ask">Je ne comprends pas → Prof IA</button><button class="btn primary" data-act="q-next" id="q-next">${Q.i+1<Q.list.length?'Question suivante':'Voir ma note'} →</button></div>`:`<p class="small muted">Astuce : touches 1 à 4 pour répondre, Entrée pour continuer.</p>`}</div></div>`;
   $('#session').innerHTML=body;typeset($('#session'));
   if(a!=null)$('#q-next')?.focus();
 }
@@ -9617,7 +9621,7 @@ function openSujet(id){
    <section class="panel"><h2>Me noter</h2><p class="small muted" style="margin-bottom:10px">Compare ta copie au corrigé, applique le barème et enregistre ta note. Elle apparaît dans « Notes & analyse ».</p>
     <form class="row" id="sj-note-form"><input type="number" id="sj-note" min="0" max="20" step="0.25" placeholder="Note /20" style="width:9em" required><button class="btn" type="submit">Enregistrer ma note</button></form>
     ${hist.length?`<p class="small muted" style="margin-top:10px">Mes notes : ${hist.slice(0,5).map(r=>`<b>${fmtNote(r.s)}/20</b> (${new Date(r.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})})`).join(' · ')}</p>`:''}</section>
-   <section class="panel"><h2>Faire corriger ma copie par le Prof IA</h2><p class="small muted" style="margin-bottom:10px">Prends en photo ta copie (une photo par page, bien éclairée) ou tape tes réponses. Le Prof IA la corrige avec le barème, estime ta note et t'explique tes erreurs.</p>
+   <section class="panel ai-only"><h2>Faire corriger ma copie par le Prof IA</h2><p class="small muted" style="margin-bottom:10px">Prends en photo ta copie (une photo par page, bien éclairée) ou tape tes réponses. Le Prof IA la corrige avec le barème, estime ta note et t'explique tes erreurs.</p>
     <div class="form"><label class="f">Photos de ma copie<input type="file" id="sj-files" accept="image/*" multiple></label><div class="row" id="sj-prev"></div>
     <label class="f">Ou mes réponses tapées (facultatif)<textarea id="sj-text" rows="4" placeholder="Exercice 1, question 1 : …"></textarea></label>
     <div><button class="btn primary" data-act="sj-ai" data-id="${id}">Corriger ma copie</button></div></div><div id="sj-ai-out" style="margin-top:12px"></div></section></div>`;
@@ -9709,7 +9713,7 @@ function viewGrades(){
   return`<div><span class="label">ENT · Pronote, École Directe, Skolengo…</span><h1 style="margin-top:4px">Mes notes du lycée</h1><p class="muted" style="margin-top:6px;max-width:72ch">L'application ne peut pas se connecter directement à ton ENT. Importe tes notes en photo ou en copier-coller : l'appli calcule tes moyennes et le Prof IA en tient compte pour te conseiller.</p></div>
   <section class="grid g2"><div class="panel" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">${ring(g)}<div style="flex:1;min-width:0"><span class="label">Moyenne générale au lycée</span><p style="margin-top:4px"><b>${g==null?'Aucune note importée':mention(g)}</b></p><p class="small muted">${(P.grades||[]).length} note(s) · calculée avec les coefficients de chaque devoir${P.settings.coef?' et les coefficients du bac par matière':''}.</p></div></div>
    <div class="panel"><h2>Moyennes par matière</h2>${Object.keys(m).length?`<div class="hbars">${Object.entries(m).map(([k,o])=>{const S=SBY[k];const app=S?subjNote(S):null;return`<div class="hbar" style="--sc:var(--c-${S?k:'methodes'})"><span style="font-weight:700">${esc(S?S.short:'Autre')}</span><div class="track"><i style="width:${o.avg/20*100}%"></i><span class="ten"></span></div><span class="v" style="color:${noteColor(o.avg)}">${fmtNote(o.avg)}</span></div>${app!=null?`<div class="small muted" style="margin:-6px 0 2px">QCM de l'appli : ${fmtNote(app)}/20</div>`:''}`}).join('')}</div>`:'<p class="muted">Tes moyennes apparaîtront ici.</p>'}</div></section>
-  <section class="panel"><h2>Importer depuis mon ENT</h2><p class="small muted" style="margin-bottom:12px">Fais une capture d'écran de la page « Notes » de ton ENT (ou copie le texte du relevé), puis envoie-la : le Prof IA lit les notes, tu vérifies, puis tu valides.</p>
+  <section class="panel ai-only"><h2>Importer depuis mon ENT</h2><p class="small muted" style="margin-bottom:12px">Fais une capture d'écran de la page « Notes » de ton ENT (ou copie le texte du relevé), puis envoie-la : le Prof IA lit les notes, tu vérifies, puis tu valides.</p>
    <div class="form"><label class="f">Captures d'écran du relevé de notes<input type="file" id="gr-files" accept="image/*" multiple></label><div class="row" id="gr-prev"></div>
    <label class="f">Ou texte copié depuis l'ENT<textarea id="gr-text" rows="3" placeholder="Colle ici le texte de ton relevé de notes"></textarea></label>
    <div><button class="btn primary" data-act="gr-import" id="gr-go">Lire mes notes</button></div></div><div id="gr-out" style="margin-top:12px"></div></section>
